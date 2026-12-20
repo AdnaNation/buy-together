@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Boxes, Menu, Search, ShoppingBag, UserRound } from "lucide-react";
+import { ArrowUpRight, Boxes, Search, UserRound } from "lucide-react";
 
 const links = [
   { href: "/campaigns", label: "Explore campaigns" },
