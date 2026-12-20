@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Clock3, Info, PackageCheck, ShieldCheck, Users } from "lucide-react";
+import { ArrowLeft, Clock3, Info, PackageCheck, ShieldCheck, Users } from "lucide-react";
 import SiteHeader from "../../../components/site-header";
 
 const campaigns = {
