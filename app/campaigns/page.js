@@ -3,9 +3,9 @@ import CampaignCard from "../../components/campaign-card";
 import { ArrowUpRight } from "lucide-react";
 
 const campaigns = [
-  { name: "Portable mini blender", category: "Home & kitchen", price: "৳ 1,250", oldPrice: "৳ 1,690", joined: 68, target: 100, days: 8, image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=900&q=85", tag: "Popular" },
-  { name: "Wireless Bluetooth speaker", category: "Electronics", price: "৳ 890", oldPrice: "৳ 1,190", joined: 82, target: 100, days: 5, image: "https://images.unsplash.com/photo-1608156639585-b3a032ef9689?auto=format&fit=crop&w=900&q=85", tag: "Almost full" },
-  { name: "Minimal everyday backpack", category: "Fashion & accessories", price: "৳ 1,450", oldPrice: "৳ 1,850", joined: 43, target: 100, days: 12, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85", tag: "New campaign" },
+  { slug: "portable-mini-blender", name: "Portable mini blender", category: "Home & kitchen", price: "৳ 1,250", oldPrice: "৳ 1,690", joined: 68, target: 100, days: 8, image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=900&q=85", tag: "Popular" },
+  { slug: "wireless-bluetooth-speaker", name: "Wireless Bluetooth speaker", category: "Electronics", price: "৳ 890", oldPrice: "৳ 1,190", joined: 82, target: 100, days: 5, image: "https://images.unsplash.com/photo-1608156639585-b3a032ef9689?auto=format&fit=crop&w=900&q=85", tag: "Almost full" },
+  { slug: "minimal-everyday-backpack", name: "Minimal everyday backpack", category: "Fashion & accessories", price: "৳ 1,450", oldPrice: "৳ 1,850", joined: 43, target: 100, days: 12, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85", tag: "New campaign" },
 ];
 
 export default function CampaignsPage() {
