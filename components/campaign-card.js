@@ -5,14 +5,14 @@ export default function CampaignCard({ campaign }) {
   const progress = Math.min(100, Math.round((campaign.joined / campaign.target) * 100));
   return (
     <article className="campaign-card">
-      <Link href="/campaigns" className="campaign-image-wrap">
+      <Link href={"/campaigns/" + campaign.slug} className="campaign-image-wrap">
         <img src={campaign.image} alt={campaign.name} className="campaign-image" />
         <span className="campaign-tag">{campaign.tag || "Group deal"}</span>
         <span className="campaign-image-arrow"><ArrowUpRight size={18} /></span>
       </Link>
       <div className="campaign-card-body">
         <p className="eyebrow">{campaign.category}</p>
-        <h3><Link href="/campaigns">{campaign.name}</Link></h3>
+        <h3><Link href={"/campaigns/" + campaign.slug}>{campaign.name}</Link></h3>
         <div className="campaign-price-row">
           <strong>{campaign.price}</strong>
           {campaign.oldPrice && <del>{campaign.oldPrice}</del>}
