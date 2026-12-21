@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ObjectId } from "mongodb";
 import { ArrowUpRight, BriefcaseBusiness, Package, ShoppingBag, UserRound } from "lucide-react";
 import SiteHeader from "@/components/site-header";
 import { getSession } from "@/lib/auth";
@@ -15,7 +16,7 @@ export default async function DashboardPage() {
   let businessName = null;
   if (session.accountType === "business") {
     const profile = await getCollection(COLLECTIONS.businessProfiles).findOne(
-      { userId: (await import("mongodb")).ObjectId.createFromHexString(session.id) },
+      { userId: new ObjectId(session.id) },
       { projection: { businessName: 1 } }
     );
     businessName = profile?.businessName || null;
