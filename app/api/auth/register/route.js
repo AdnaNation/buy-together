@@ -8,6 +8,10 @@ export const runtime = "nodejs";
 
 export async function POST(request) {
   try {
+    if (!process.env.AUTH_SECRET || process.env.AUTH_SECRET.length < 32) {
+      return NextResponse.json({ error: "Authentication is not configured yet. Please contact the site administrator." }, { status: 503 });
+    }
+
     const body = await request.json();
     const name = String(body.name || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
@@ -24,17 +28,12 @@ export async function POST(request) {
     if (password.length < 8 || password.length > 128) {
       return NextResponse.json({ error: "Password must be 8–128 characters." }, { status: 400 });
     }
-    if (accountType === "business" && businessName.length < 2) {
-      return NextResponse.json({ error: "Enter your business name." }, { status: 400 });
+    if (accountType === "business" && (businessName.length < 2 || businessName.length > 120)) {
+      return NextResponse.json({ error: "Enter your business name (2–120 characters)." }, { status: 400 });
     }
 
     const users = await getCollection(COLLECTIONS.users);
     await users.createIndex({ email: 1 }, { unique: true });
-    const existing = await users.findOne({ email }, { projection: { _id: 1 } });
-    if (existing) {
-      return NextResponse.json({ error: "An account with this email already exists." }, { status: 409 });
-    }
-
     const now = new Date();
     const user = {
       name,
@@ -46,19 +45,25 @@ export async function POST(request) {
       createdAt: now,
       updatedAt: now,
     };
-    const result = await users.insertOne(user);
-    const safeUser = { ...user, _id: result.insertedId };
-    delete safeUser.passwordHash;
-    await createSession(safeUser);
 
-    if (accountType === "business") {
-      await getCollection(COLLECTIONS.businessProfiles).insertOne({
-        userId: result.insertedId,
-        businessName,
-        createdAt: now,
-        updatedAt: now,
-        verificationStatus: "unverified",
-      });
+    const result = await users.insertOne(user);
+    try {
+      if (accountType === "business") {
+        await getCollection(COLLECTIONS.businessProfiles).insertOne({
+          userId: result.insertedId,
+          businessName,
+          createdAt: now,
+          updatedAt: now,
+          verificationStatus: "unverified",
+        });
+      }
+      const safeUser = { ...user, _id: result.insertedId };
+      delete safeUser.passwordHash;
+      await createSession(safeUser);
+    } catch (error) {
+      await users.deleteOne({ _id: result.insertedId });
+      await getCollection(COLLECTIONS.businessProfiles).deleteOne({ userId: result.insertedId }).catch(() => {});
+      throw error;
     }
 
     return NextResponse.json({
