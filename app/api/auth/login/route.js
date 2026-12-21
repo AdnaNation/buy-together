@@ -8,6 +8,9 @@ export const runtime = "nodejs";
 
 export async function POST(request) {
   try {
+    if (!process.env.AUTH_SECRET || process.env.AUTH_SECRET.length < 32) {
+      return NextResponse.json({ error: "Authentication is not configured yet. Please contact the site administrator." }, { status: 503 });
+    }
     const body = await request.json();
     const email = String(body.email || "").trim().toLowerCase();
     const password = String(body.password || "");
