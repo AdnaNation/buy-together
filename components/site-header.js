@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Boxes, Search, UserRound } from "lucide-react";
+import { getSession } from "@/lib/auth";
+import LogoutButton from "@/components/logout-button";
 
 const links = [
   { href: "/campaigns", label: "Explore campaigns" },
@@ -7,7 +9,9 @@ const links = [
   { href: "/#business", label: "For businesses" },
 ];
 
-export default function SiteHeader() {
+export default async function SiteHeader() {
+  const session = await getSession();
+
   return (
     <header className="site-header">
       <div className="site-header-inner">
@@ -20,8 +24,17 @@ export default function SiteHeader() {
         </nav>
         <div className="header-actions">
           <Link href="/campaigns" className="icon-action" aria-label="Search campaigns"><Search size={18} /></Link>
-          <Link href="/login" className="login-link"><UserRound size={16} /> Log in</Link>
-          <Link href="/register" className="header-cta">Join a group <ArrowUpRight size={15} /></Link>
+          {session ? (
+            <>
+              <Link href="/dashboard" className="login-link"><UserRound size={16} /> My account</Link>
+              <LogoutButton />
+            </>
+          ) : (
+            <>
+              <Link href="/login" className="login-link"><UserRound size={16} /> Log in</Link>
+              <Link href="/register" className="header-cta">Join a group <ArrowUpRight size={15} /></Link>
+            </>
+          )}
         </div>
       </div>
     </header>
