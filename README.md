@@ -8,8 +8,9 @@ A managed group-buying and importing platform for Bangladesh, built with Next.js
 - React 19
 - JavaScript (no TypeScript)
 - Tailwind CSS
-- MongoDB Native Driver (planned)
-- Cloudinary (planned)
+- MongoDB Native Driver (no Mongoose)
+- bcryptjs password hashing
+- jose JWT sessions
 
 ## Getting started
 
@@ -22,12 +23,35 @@ Open http://localhost:3000.
 
 ## Environment variables
 
-Create a local `.env.local` file when the database and authentication modules are introduced. Never commit secrets.
+Copy `.env.example` to `.env.local` and set:
+
+- `MONGODB_URI`: MongoDB connection string
+- `MONGODB_DB`: database name (defaults to `buy_together`)
+- `AUTH_SECRET`: a private random secret of at least 32 characters
+
+Generate a secret with:
+
+```bash
+openssl rand -base64 48
+```
+
+Never commit `.env.local` or production secrets.
+
+## Authentication
+
+- Individual and business customer registration
+- Email/password login
+- Passwords hashed with bcryptjs
+- Signed, HTTP-only, same-site session cookie with a 15-day expiry
+- Protected customer dashboard
+- Business profile record created during business registration
+
+Configure MongoDB and `AUTH_SECRET` before testing registration or login.
 
 ## Initial roadmap
 
 1. Marketplace foundation and responsive homepage
-2. Authentication and customer/business profiles
+2. Customer authentication and individual/business profiles
 3. Product and group-buying campaign management
 4. Orders, deposits, final settlements and refunds
 5. Supplier, import batch, warehouse and delivery operations
@@ -35,4 +59,4 @@ Create a local `.env.local` file when the database and authentication modules ar
 
 ## Important
 
-The homepage currently contains clearly labeled illustrative campaign data. No live products, prices, payments or import services are represented yet.
+The homepage currently contains clearly labeled illustrative campaign data. No live products, prices, payments or import services are represented yet. Business account registration does not verify a business or grant administrative privileges.
