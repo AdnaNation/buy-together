@@ -62,7 +62,7 @@ export async function POST(request) {
       await createSession(safeUser);
     } catch (error) {
       await users.deleteOne({ _id: result.insertedId });
-      await getCollection(COLLECTIONS.businessProfiles).deleteOne({ userId: result.insertedId }).catch(() => {});
+      await (await getCollection(COLLECTIONS.businessProfiles)).deleteOne({ userId: result.insertedId }).catch(() => {});
       throw error;
     }
 
