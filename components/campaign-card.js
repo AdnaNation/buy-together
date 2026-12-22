@@ -18,10 +18,10 @@ export default function CampaignCard({ campaign }) {
           {campaign.oldPrice && <del>{campaign.oldPrice}</del>}
           <span>group price</span>
         </div>
-        <div className="campaign-progress-meta"><span>{campaign.joined} people joined</span><b>{progress}%</b></div>
+        <div className="campaign-progress-meta"><span>{campaign.joined} {campaign.isLive ? "units committed" : "people joined"}</span><b>{progress}%</b></div>
         <div className="progress-track"><span style={{ width: progress + "%" }} /></div>
         <div className="campaign-card-foot">
-          <span><Users size={14} /> {campaign.joined}/{campaign.target} joined</span>
+          <span><Users size={14} /> {campaign.joined}/{campaign.target} {campaign.isLive ? "units" : "joined"}</span>
           <span><Clock3 size={14} /> {campaign.days} days left</span>
         </div>
       </div>

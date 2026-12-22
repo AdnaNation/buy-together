@@ -60,3 +60,26 @@
 .dashboard-footnote{margin-top:24px;color:#718073;font-size:10px;line-height:1.8}
 @media(max-width:800px){.dashboard-grid{grid-template-columns:1fr 1fr}.dashboard-main-panel{grid-column:1/-1}}
 @media(max-width:600px){.auth-card{padding:25px 20px}.auth-page{padding:30px 15px}.dashboard-page{padding:42px 20px 65px}.dashboard-welcome{align-items:flex-start;flex-direction:column}.dashboard-grid{grid-template-columns:1fr}.dashboard-main-panel{grid-column:auto}.dashboard-panel{min-height:210px}.site-header-inner .logout-button{padding:8px;font-size:0}.site-header-inner .logout-button svg{width:16px;height:16px}}
+
+
+/* Admin campaign management */
+.admin-page{max-width:1440px;min-height:calc(100vh - 76px);margin:auto;padding:58px 5.5% 90px}
+.admin-topline{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:28px;border-bottom:1px solid #29312a}
+.admin-topline h1,.admin-form-heading h1{margin:10px 0;font-size:clamp(32px,4.5vw,49px);letter-spacing:-1.8px}
+.admin-topline p:last-child,.admin-form-heading p:last-child{margin:0;color:#9ba69c;font-size:12px;line-height:1.7}
+.admin-topline .button-primary,.admin-form-actions .button-primary,.admin-empty .button-primary{display:inline-flex;align-items:center;gap:8px}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:25px 0}
+.admin-stats article{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:5px 10px;padding:18px;border:1px solid #2b342c;border-radius:6px;background:#101511}
+.admin-stats svg{grid-row:span 2;color:var(--green);width:21px}.admin-stats span{color:#929d94;font-size:10px}.admin-stats strong{font-size:23px}
+.admin-table-panel{border:1px solid #2b342c;border-radius:7px;background:#101511;overflow:hidden}
+.admin-table-heading{display:flex;justify-content:space-between;align-items:center;padding:19px 21px;border-bottom:1px solid #29312a}
+.admin-table-heading h2{margin:0;font-size:16px}.admin-table-heading span{color:#829083;font-size:10px}
+.admin-campaign-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:18px;padding:17px 20px;border-bottom:1px solid #252e27}
+.admin-campaign-row:last-child{border-bottom:0}.admin-campaign-info{display:grid;gap:6px;min-width:0}.admin-campaign-info strong{font-size:12px}.admin-campaign-info span{color:#8d998e;font-size:10px}
+.admin-status{padding:6px 9px;border-radius:4px;font-size:9px;font-weight:800;text-transform:capitalize}.status-published{background:#203323;color:#b6ef76}.status-draft{background:#282b2c;color:#c4ceca}.status-paused{background:#3a2e1b;color:#f4c46e}.status-cancelled{background:#391f1f;color:#f3a39a}
+.admin-edit-link{display:inline-flex;align-items:center;gap:6px;color:#b6ef76;font-size:10px;font-weight:750}
+.admin-status-control{display:grid;justify-items:end;gap:4px}.admin-status-control button{padding:7px 10px;border:1px solid #3c493c;border-radius:4px;background:#182219;color:#d7e6d2;font-size:10px;cursor:pointer}.admin-status-control button:disabled{opacity:.5}.admin-status-control small{max-width:170px;color:#ffb4ac;font-size:9px}
+.admin-empty{display:grid;justify-items:center;padding:48px 20px;text-align:center}.admin-empty>svg{color:var(--green)}.admin-empty h3{margin:15px 0 5px}.admin-empty p{margin:0 0 18px;color:#929d94;font-size:11px}
+.admin-note{margin-top:18px;color:#788579;font-size:10px;line-height:1.8}
+.admin-editor-page{max-width:1000px}.admin-form{max-width:850px;margin:auto}.admin-form-heading{margin:8px 0 27px}.admin-form{display:grid;gap:17px}.admin-form label{display:grid;gap:8px;color:#c4cec4;font-size:11px;font-weight:750}.admin-form input,.admin-form textarea,.admin-form select{width:100%;min-height:44px;padding:11px 12px;border:1px solid #354037;border-radius:5px;outline:0;background:#0b100c;color:#f4f7f3;font:inherit;font-size:12px}.admin-form textarea{resize:vertical;line-height:1.7}.admin-form input:focus,.admin-form textarea:focus,.admin-form select:focus{border-color:var(--green);box-shadow:0 0 0 3px #b6ef761a}.admin-form-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.admin-form-row:last-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}.admin-form-actions .button-secondary{display:inline-flex;align-items:center;padding:13px 16px;border:1px solid #39443b;border-radius:5px;color:#d6ded5;font-size:11px;font-weight:750}.admin-form-actions button:disabled{opacity:.6;cursor:wait}
+@media(max-width:700px){.admin-page{padding:38px 20px 65px}.admin-topline{align-items:flex-start;flex-direction:column}.admin-stats{grid-template-columns:1fr 1fr}.admin-campaign-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}.admin-campaign-info{grid-column:1/-1}.admin-status-control{justify-items:start}.admin-form-row,.admin-form-row:last-of-type{grid-template-columns:1fr}.admin-form-actions{justify-content:stretch}.admin-form-actions>*{flex:1;justify-content:center}}

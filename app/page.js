@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BadgeCheck, Boxes, Check, Globe2, PackageCheck, ShieldCheck, Store, Users } from "lucide-react";
 import SiteHeader from "../components/site-header";
 import CampaignCard from "../components/campaign-card";
+import { getPublishedCampaigns } from "@/lib/public-campaigns";
 
 const campaigns = [
   { slug: "portable-mini-blender", name: "Portable mini blender", category: "Home & kitchen", price: "৳ 1,250", oldPrice: "৳ 1,690", joined: 68, target: 100, days: 8, image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=900&q=85", tag: "Popular" },
@@ -15,7 +16,10 @@ const steps = [
   ["04", "Settle and receive", "Review the final cost breakdown, complete payment and get your order."],
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  let liveCampaigns = [];
+  try { liveCampaigns = await getPublishedCampaigns(); } catch (error) { console.error("Could not load published campaigns:", error); }
+  const featuredCampaigns = liveCampaigns.length ? liveCampaigns.slice(0, 3) : campaigns;
   return <>
     <SiteHeader />
     <main>
@@ -38,8 +42,8 @@ export default function HomePage() {
       </section>
       <section className="campaign-section section-shell" id="campaigns">
         <div className="section-heading"><div><p className="eyebrow">JOIN THE NEXT BIG ORDER</p><h2>Open group campaigns</h2><p className="section-description">A few people can start a group. A community can unlock a better deal.</p></div><Link href="/campaigns" className="text-link">View all campaigns <ArrowUpRight size={16}/></Link></div>
-        <div className="campaign-grid">{campaigns.map((campaign) => <CampaignCard key={campaign.name} campaign={campaign} />)}</div>
-        <p className="demo-note">Preview only: products, prices and participant counts are illustrative, not live offers.</p>
+        <div className="campaign-grid">{featuredCampaigns.map((campaign) => <CampaignCard key={campaign.slug} campaign={campaign} />)}</div>
+        <p className="demo-note">{liveCampaigns.length ? "Live campaigns are admin-published. Prices are estimates and no orders or payments are accepted yet." : "Preview only: products, prices and participant counts are illustrative, not live offers."}</p>
       </section>
       <section className="how-section" id="how-it-works"><div className="section-shell">
         <div className="section-heading"><div><p className="eyebrow">SIMPLE FROM START TO DELIVERY</p><h2>How group buying works</h2></div><span className="section-side-note">You choose what to buy.<br/>We coordinate the journey.</span></div>
