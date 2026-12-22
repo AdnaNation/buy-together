@@ -41,12 +41,12 @@ export default async function CampaignDetailPage({ params }) {
             <p className="eyebrow">ESTIMATED GROUP PRICE</p><strong className="detail-price">{campaign.price}</strong><del>{campaign.oldPrice}</del>
             <div className="detail-progress-heading"><span>Group progress</span><b>{progress}%</b></div>
             <div className="progress-track"><span style={{width: progress + "%"}}/></div>
-            <div className="detail-stats"><span><Users size={15}/>{campaign.joined} joined</span><span><Clock3 size={15}/>{campaign.days} days left</span></div>
+            <div className="detail-stats"><span><Users size={15}/>{campaign.joined} {live ? "units committed" : "joined"}</span><span><Clock3 size={15}/>{campaign.days} days left</span></div>
             <div className="detail-target"><span>Supplier quantity target</span><strong>{campaign.target} units</strong></div>
             <button className="detail-disabled-button" disabled>Joining opens soon</button>
             <p className="detail-disabled-note">Ordering and payment are not enabled in this preview.</p>
           </div>
-          <div className="cost-card"><h2>Estimated price breakdown</h2><p>Illustrative per-unit estimate</p><div><span>Product estimate</span><strong>{campaign.estimatedProduct}</strong></div><div><span>Import & logistics</span><strong>{campaign.estimatedImport}</strong></div><div><span>Platform service</span><strong>{campaign.estimatedService}</strong></div><div className="cost-total"><span>Estimated total</span><strong>{campaign.price}</strong></div><small><Info size={13}/> Final costs may change after supplier confirmation and freight reconciliation. Any approved change must be shown before final settlement.</small></div>
+          <div className="cost-card"><h2>{live ? "Price information" : "Estimated price breakdown"}</h2><p>{live ? "Admin-published estimated unit price" : "Illustrative per-unit estimate"}</p>{live ? <div><span>Cost breakdown</span><strong>Not published yet</strong></div> : <><div><span>Product estimate</span><strong>{campaign.estimatedProduct}</strong></div><div><span>Import & logistics</span><strong>{campaign.estimatedImport}</strong></div><div><span>Platform service</span><strong>{campaign.estimatedService}</strong></div></>}<div className="cost-total"><span>Estimated total</span><strong>{campaign.price}</strong></div><small><Info size={13}/> Final costs may change after supplier confirmation and freight reconciliation. Any approved change must be shown before final settlement.</small></div>
         </aside>
       </div>
       <p className="campaign-detail-disclaimer">{live ? "This is an admin-published campaign. The displayed price is an estimate; joining and payment are not enabled yet." : "Demo campaign only. The product, prices, target, progress and cost breakdown are sample data, not a live offer."}</p>
