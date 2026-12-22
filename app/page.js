@@ -16,7 +16,10 @@ const steps = [
   ["04", "Settle and receive", "Review the final cost breakdown, complete payment and get your order."],
 ];
 
-export default async function HomePage() {\n  let liveCampaigns = [];\n  try { liveCampaigns = await getPublishedCampaigns(); } catch (error) { console.error("Could not load published campaigns:", error); }\n  const featuredCampaigns = liveCampaigns.length ? liveCampaigns.slice(0, 3) : campaigns;
+export default async function HomePage() {
+  let liveCampaigns = [];
+  try { liveCampaigns = await getPublishedCampaigns(); } catch (error) { console.error("Could not load published campaigns:", error); }
+  const featuredCampaigns = liveCampaigns.length ? liveCampaigns.slice(0, 3) : campaigns;
   return <>
     <SiteHeader />
     <main>
