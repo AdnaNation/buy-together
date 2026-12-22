@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Save } from "lucide-react";
 
-export default function AdminCampaignForm({ initialCampaign }) {
+function toLocalDateTime(value) {\n  if (!value) return "";\n  const date = new Date(value);\n  const pad = (number) => String(number).padStart(2, "0");\n  return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate()) + "T" + pad(date.getHours()) + ":" + pad(date.getMinutes());\n}\n\nexport default function AdminCampaignForm({ initialCampaign }) {
   const router = useRouter();
   const [form, setForm] = useState({
     name: initialCampaign?.name || "",
@@ -15,7 +15,7 @@ export default function AdminCampaignForm({ initialCampaign }) {
     price: initialCampaign?.price ?? "",
     moq: initialCampaign?.moq ?? 100,
     maxQuantity: initialCampaign?.maxQuantity ?? 500,
-    deadline: initialCampaign?.deadline ? new Date(initialCampaign.deadline).toISOString().slice(0, 16) : "",
+    deadline: initialCampaign?.deadline ? toLocalDateTime(initialCampaign.deadline) : "",
     status: initialCampaign?.status || "draft",
   });
   const [error, setError] = useState("");
@@ -29,7 +29,7 @@ export default function AdminCampaignForm({ initialCampaign }) {
       const response = await fetch(initialCampaign ? "/api/admin/campaigns/" + initialCampaign._id : "/api/admin/campaigns", {
         method: initialCampaign ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, deadline: new Date(form.deadline).toISOString() }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not save campaign.");
