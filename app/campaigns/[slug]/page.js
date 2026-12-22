@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock3, Info, PackageCheck, ShieldCheck, Users } from "lucide-react";
 import SiteHeader from "../../../components/site-header";
+import { getPublishedCampaignBySlug } from "@/lib/public-campaigns";
 
 const campaigns = {
   "portable-mini-blender": { name: "Portable mini blender", category: "Home & kitchen", price: "৳ 1,250", oldPrice: "৳ 1,690", joined: 68, target: 100, days: 8, image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=1400&q=90", summary: "A compact rechargeable blender for smoothies, shakes and everyday use.", estimatedProduct: "৳ 950", estimatedImport: "৳ 180", estimatedService: "৳ 120" },
@@ -22,7 +23,7 @@ export default async function CampaignDetailPage({ params }) {
       <div className="detail-layout">
         <div className="detail-main">
           <div className="detail-image"><img src={campaign.image} alt={campaign.name}/><span>{campaign.category}</span></div>
-          <p className="eyebrow detail-eyebrow">GROUP BUYING CAMPAIGN</p>
+          <p className="eyebrow detail-eyebrow">{live ? "LIVE GROUP BUYING CAMPAIGN" : "GROUP BUYING CAMPAIGN"}</p>
           <h1>{campaign.name}</h1>
           <p className="detail-summary">{campaign.summary}</p>
           <section className="detail-info-panel"><h2>How this group order works</h2><p>Participants combine their quantities to reach a supplier's minimum order. Once the campaign target is reached, the platform reviews and confirms the supplier order before importing.</p><div className="detail-assurances"><span><ShieldCheck size={16}/> Transparent cost updates</span><span><PackageCheck size={16}/> Managed import coordination</span></div></section>
@@ -40,7 +41,7 @@ export default async function CampaignDetailPage({ params }) {
           <div className="cost-card"><h2>Estimated price breakdown</h2><p>Illustrative per-unit estimate</p><div><span>Product estimate</span><strong>{campaign.estimatedProduct}</strong></div><div><span>Import & logistics</span><strong>{campaign.estimatedImport}</strong></div><div><span>Platform service</span><strong>{campaign.estimatedService}</strong></div><div className="cost-total"><span>Estimated total</span><strong>{campaign.price}</strong></div><small><Info size={13}/> Final costs may change after supplier confirmation and freight reconciliation. Any approved change must be shown before final settlement.</small></div>
         </aside>
       </div>
-      <p className="campaign-detail-disclaimer">Demo campaign only. The product, prices, target, progress and cost breakdown are sample data, not a live offer.</p>
+      <p className="campaign-detail-disclaimer">{live ? "This is an admin-published campaign. The displayed price is an estimate; joining and payment are not enabled yet." : "Demo campaign only. The product, prices, target, progress and cost breakdown are sample data, not a live offer."}</p>
     </main>
   </>;
 }
