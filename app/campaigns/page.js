@@ -9,7 +9,10 @@ const campaigns = [
   { slug: "minimal-everyday-backpack", name: "Minimal everyday backpack", category: "Fashion & accessories", price: "৳ 1,450", oldPrice: "৳ 1,850", joined: 43, target: 100, days: 12, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85", tag: "New campaign" },
 ];
 
-export default async function CampaignsPage() {\n  let liveCampaigns = [];\n  try { liveCampaigns = await getPublishedCampaigns(); } catch (error) { console.error("Could not load published campaigns:", error); }\n  const visibleCampaigns = liveCampaigns.length ? liveCampaigns : campaigns;
+export default async function CampaignsPage() {
+  let liveCampaigns = [];
+  try { liveCampaigns = await getPublishedCampaigns(); } catch (error) { console.error("Could not load published campaigns:", error); }
+  const visibleCampaigns = liveCampaigns.length ? liveCampaigns : campaigns;
   return <>
     <SiteHeader />
     <main className="campaigns-page">
