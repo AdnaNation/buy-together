@@ -25,6 +25,7 @@ export async function PATCH(request, { params }) {
       const allowed = ["draft", "published", "paused", "cancelled"];
       if (!allowed.includes(body.status)) return NextResponse.json({ error: "Invalid campaign status." }, { status: 400 });
       if (existing.status === "cancelled" && body.status !== "cancelled") return NextResponse.json({ error: "Cancelled campaigns cannot be reactivated. Create a new campaign instead." }, { status: 409 });
+      if (body.status === "published" && new Date(existing.deadline) <= new Date()) return NextResponse.json({ error: "This campaign deadline has passed. Edit the deadline before publishing." }, { status: 400 });
       await campaigns.updateOne({ _id: existing._id }, { $set: { status: body.status, updatedAt: new Date(), updatedBy: user._id } });
     } else {
       const name = String(body.name || "").trim();
