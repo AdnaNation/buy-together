@@ -51,6 +51,7 @@ export async function POST(request) {
     const validated = validate(body);
     if (validated.error) return NextResponse.json({ error: validated.error }, { status: 400 });
     const campaigns = await getCollection(COLLECTIONS.campaigns);
+    await campaigns.createIndex({ slug: 1 }, { unique: true });
     const duplicate = await campaigns.findOne({ slug: validated.value.slug });
     if (duplicate) return NextResponse.json({ error: "A campaign with this name already exists. Choose a different name." }, { status: 409 });
     const now = new Date();
@@ -65,6 +66,7 @@ export async function POST(request) {
     const result = await campaigns.insertOne(document);
     return NextResponse.json({ campaign: campaignToClient({ ...document, _id: result.insertedId }) }, { status: 201 });
   } catch (error) {
+    if (error?.code === 11000) return NextResponse.json({ error: "A campaign with this name already exists." }, { status: 409 });
     console.error("Campaign creation failed:", error);
     return NextResponse.json({ error: "Could not create campaign." }, { status: 500 });
   }
