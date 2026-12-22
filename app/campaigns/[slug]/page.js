@@ -12,7 +12,15 @@ const campaigns = {
 
 export default async function CampaignDetailPage({ params }) {
   const { slug } = await params;
-  const campaign = campaigns[slug];
+  let campaign = campaigns[slug];
+  let live = false;
+  try {
+    const record = await getPublishedCampaignBySlug(slug);
+    if (record) {
+      live = true;
+      campaign = { name: record.name, category: record.category, price: "৳ " + Number(record.price).toLocaleString("en-BD"), oldPrice: "", joined: Number(record.quantityCommitted || 0), target: Number(record.moq), days: Math.max(0, Math.ceil((new Date(record.deadline).getTime() - Date.now()) / 86400000)), image: record.image || "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=90", summary: record.description, estimatedProduct: "To be confirmed", estimatedImport: "To be confirmed", estimatedService: "Included in estimate" };
+    }
+  } catch (error) { console.error("Could not load campaign:", error); }
   if (!campaign) notFound();
   const progress = Math.min(100, Math.round(campaign.joined / campaign.target * 100));
 
