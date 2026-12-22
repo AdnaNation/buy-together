@@ -27,7 +27,8 @@ function validate(body) {
   if (!Number.isInteger(maxQuantity) || maxQuantity < moq || maxQuantity > 10000000) return { error: "Maximum quantity must be at least the MOQ." };
   if (!Number.isFinite(deadline.getTime()) || deadline <= new Date()) return { error: "Choose a future campaign deadline." };
   if (image && (!/^https:\/\//i.test(image) || image.length > 1000)) return { error: "Image must be a valid HTTPS URL." };
-  const slug = slugify(name) || "campaign-" + Date.now();\n  return { value: { name, description, category, image, price, moq, maxQuantity, deadline, status, slug } };
+  const slug = slugify(name) || "campaign-" + Date.now();
+  return { value: { name, description, category, image, price, moq, maxQuantity, deadline, status, slug } };
 }
 
 export async function GET() {
