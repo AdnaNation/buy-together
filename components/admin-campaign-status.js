@@ -15,6 +15,5 @@ export default function AdminCampaignStatus({ campaignId, status }) {
     } catch (err) { setError(err.message); setBusy(false); }
   }
   const next = status === "published" ? "paused" : status === "paused" || status === "draft" ? "published" : null;
-  if (!next) return null;
-  return <span className="admin-status-control"><button disabled={busy} onClick={() => update(next)}>{busy ? "Updating…" : next === "published" ? "Publish" : "Pause"}</button>{error && <small role="alert">{error}</small>}</span>;
+  return <span className="admin-status-control">{next && <button disabled={busy} onClick={() => update(next)}>{busy ? "Updating…" : next === "published" ? "Publish" : "Pause"}</button>}{status !== "cancelled" && <button className="admin-cancel-button" disabled={busy} onClick={() => window.confirm("Cancel this campaign? This cannot be undone.") && update("cancelled")}>Cancel</button>}{error && <small role="alert">{error}</small>}</span>;
 }
