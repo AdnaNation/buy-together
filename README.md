@@ -68,4 +68,4 @@ Configure MongoDB and `AUTH_SECRET` before testing registration or login.
 
 ## Important
 
-The homepage currently contains clearly labeled illustrative campaign data. No live products, prices, payments or import services are represented yet. Business account registration does not verify a business or grant administrative privileges.
+When no admin-published campaigns are available, the storefront falls back to clearly labeled illustrative campaign data. Admin-published campaign prices are estimates; customer orders, payments and supplier/import execution are not enabled yet. Business account registration does not verify a business or grant administrative privileges.
