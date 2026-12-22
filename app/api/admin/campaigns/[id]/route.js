@@ -38,7 +38,7 @@ export async function PATCH(request, { params }) {
       if (!Number.isFinite(price) || price < 1 || price > 10000000 || !Number.isInteger(moq) || moq < 1 || !Number.isInteger(maxQuantity) || maxQuantity < moq) return NextResponse.json({ error: "Check the price, MOQ and maximum quantity." }, { status: 400 });
       if (!Number.isFinite(deadline.getTime()) || deadline <= new Date()) return NextResponse.json({ error: "Choose a future campaign deadline." }, { status: 400 });
       if (image && (!/^https:\/\//i.test(image) || image.length > 1000)) return NextResponse.json({ error: "Image must be a valid HTTPS URL." }, { status: 400 });
-      const slug = slugify(name);
+      const slug = slugify(name) || existing.slug || "campaign-" + Date.now();
       const duplicate = await campaigns.findOne({ slug, _id: { $ne: existing._id } });
       if (duplicate) return NextResponse.json({ error: "Another campaign already uses this name." }, { status: 409 });
       await campaigns.updateOne({ _id: existing._id }, { $set: { name, slug, description, category, image, price, moq, maxQuantity, deadline, status, updatedAt: new Date(), updatedBy: user._id } });
