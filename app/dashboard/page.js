@@ -13,7 +13,7 @@ export default async function DashboardPage() {
   const session = await getSession();
   if (!session) redirect("/login");
 
-  let businessName = null;
+  const currentUser = await getCollection(COLLECTIONS.users).findOne({ _id: new ObjectId(session.id) }, { projection: { role: 1 } });\n  let businessName = null;
   if (session.accountType === "business") {
     const profile = await getCollection(COLLECTIONS.businessProfiles).findOne(
       { userId: new ObjectId(session.id) },
@@ -32,7 +32,7 @@ export default async function DashboardPage() {
             <h1>Welcome, {session.name?.split(" ")[0] || "there"}.</h1>
             <p>Track your group purchases and keep your account details up to date.</p>
           </div>
-          <span className="account-pill">{session.accountType === "business" ? <BriefcaseBusiness size={15} /> : <UserRound size={15} />}{session.accountType === "business" ? "Business account" : "Individual account"}</span>
+          {currentUser?.role === "admin" && <Link href="/admin" className="account-pill">Admin panel <ArrowUpRight size={15}/></Link>}\n          <span className="account-pill">{session.accountType === "business" ? <BriefcaseBusiness size={15} /> : <UserRound size={15} />}{session.accountType === "business" ? "Business account" : "Individual account"}</span>
         </div>
 
         <div className="dashboard-grid">
