@@ -48,6 +48,15 @@ Never commit `.env.local` or production secrets.
 
 Configure MongoDB and `AUTH_SECRET` before testing registration or login.
 
+## Admin campaign management
+
+- Admin access is granted only to existing users whose MongoDB `users.role` field is manually set to `"admin"`.
+- Public registration always creates `role: "customer"`; users cannot self-assign admin privileges.
+- To promote the first administrator, find the user document by email in the `users` collection and set `role` to `"admin"` using a trusted MongoDB admin interface. Do not expose this operation publicly.
+- Admin routes: `/admin`, `/admin/campaigns/new`, and campaign edit pages.
+- Campaign fields include estimated BDT price, MOQ, maximum quantity, deadline, category, description and optional HTTPS image URL.
+- Only published campaigns with a future deadline appear in the public catalogue. Customer joining, supplier ordering and payments are not enabled yet.
+
 ## Initial roadmap
 
 1. Marketplace foundation and responsive homepage
