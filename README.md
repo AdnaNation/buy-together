@@ -55,7 +55,17 @@ Configure MongoDB and `AUTH_SECRET` before testing registration or login.
 - To promote the first administrator, find the user document by email in the `users` collection and set `role` to `"admin"` using a trusted MongoDB admin interface. Do not expose this operation publicly.
 - Admin routes: `/admin`, `/admin/campaigns/new`, and campaign edit pages.
 - Campaign fields include estimated BDT price, MOQ, maximum quantity, deadline, category, description and optional HTTPS image URL.
-- Only published campaigns with a future deadline appear in the public catalogue. Customer joining, supplier ordering and payments are not enabled yet.
+- Only published campaigns with a future deadline appear in the public catalogue.
+
+## Campaign joining and order management
+
+- Signed-in customers can join live campaigns, choose a quantity and create a reservation order.
+- Quantity reservations are atomically checked against the campaign maximum before they are accepted.
+- Customer order history is available at `/dashboard/orders`.
+- Admin order review is available at `/admin/orders`; admins can confirm or cancel joined reservations. Cancelling releases the reserved campaign quantity.
+- Admins can approve a campaign for manual supplier procurement only after its committed quantity reaches MOQ. This records an approval; it does not transmit a purchase order or payment.
+- Orders store a snapshot of the campaign name, unit price and estimated total at the time of joining.
+- Joining does not collect money or automatically place a supplier order. Payment, final settlement, refunds and supplier procurement remain future stages.
 
 ## Initial roadmap
 
@@ -68,4 +78,4 @@ Configure MongoDB and `AUTH_SECRET` before testing registration or login.
 
 ## Important
 
-When no admin-published campaigns are available, the storefront falls back to clearly labeled illustrative campaign data. Admin-published campaign prices are estimates; customer orders, payments and supplier/import execution are not enabled yet. Business account registration does not verify a business or grant administrative privileges.
+When no admin-published campaigns are available, the storefront falls back to clearly labeled illustrative campaign data. Admin-published campaign prices are estimates; customer orders are reservations only, and payment collection and supplier/import execution are not enabled yet. Business account registration does not verify a business or grant administrative privileges.
