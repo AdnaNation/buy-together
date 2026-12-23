@@ -14,6 +14,7 @@ export default async function DashboardPage() {
   if (!session) redirect("/login");
 
   const currentUser = await getCollection(COLLECTIONS.users).findOne({ _id: new ObjectId(session.id) }, { projection: { role: 1 } });
+  const orderCount = await getCollection(COLLECTIONS.orders).countDocuments({ userId: new ObjectId(session.id) });
   let businessName = null;
   if (session.accountType === "business") {
     const profile = await getCollection(COLLECTIONS.businessProfiles).findOne(
@@ -41,14 +42,14 @@ export default async function DashboardPage() {
           <section className="dashboard-panel dashboard-main-panel">
             <div className="dashboard-panel-icon"><ShoppingBag size={21} /></div>
             <h2>Your group purchases</h2>
-            <p>You have not joined a campaign yet. Explore current group buys and join when a product fits your needs.</p>
+            <p>{orderCount ? `You have joined ${orderCount} group purchase${orderCount === 1 ? "" : "s"}. Track their progress and review order details.` : "You have not joined a campaign yet. Explore current group buys and join when a product fits your needs."}</p>
             <Link href="/campaigns" className="dashboard-action">Explore campaigns <ArrowUpRight size={16} /></Link>
           </section>
           <section className="dashboard-panel">
             <div className="dashboard-panel-icon"><Package size={21} /></div>
             <h2>Orders & payments</h2>
-            <p>Your order and payment history will appear here after you join a live campaign.</p>
-            <span className="dashboard-muted">No orders yet</span>
+            <p>Review your reservations, quantities, estimated totals and admin review status.</p>
+            <Link href="/dashboard/orders" className="dashboard-action">View {orderCount ? `${orderCount} order${orderCount === 1 ? "" : "s"}` : "orders"} <ArrowUpRight size={16} /></Link>
           </section>
           <section className="dashboard-panel">
             <div className="dashboard-panel-icon">{session.accountType === "business" ? <BriefcaseBusiness size={21} /> : <UserRound size={21} />}</div>
@@ -58,7 +59,7 @@ export default async function DashboardPage() {
             <span className="dashboard-muted">Profile created · {session.accountType}</span>
           </section>
         </div>
-        <p className="dashboard-footnote">This account area is an early foundation. Campaign participation, order history and business verification will be connected in the next development stage.</p>
+        <p className="dashboard-footnote">Campaign reservations are visible in your order history. Payments, business verification and final import settlement will be added in later stages.</p>
       </main>
     </>
   );
