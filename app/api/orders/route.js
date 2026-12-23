@@ -35,7 +35,7 @@ export async function POST(request) {
     const campaigns = await getCollection(COLLECTIONS.campaigns);
     const now = new Date();
     const campaign = await campaigns.findOneAndUpdate(
-      { _id: new ObjectId(campaignId), status: "published", deadline: { $gt: now }, $expr: { $lte: [{ $add: [{ $ifNull: ["$quantityCommitted", 0] }, quantity] }, "$maxQuantity"] } },
+      { _id: new ObjectId(campaignId), status: "published", supplierOrderStatus: { $ne: "confirmed" }, deadline: { $gt: now }, $expr: { $lte: [{ $add: [{ $ifNull: ["$quantityCommitted", 0] }, quantity] }, "$maxQuantity"] } },
       { $inc: { quantityCommitted: quantity, participantCount: 1 }, $set: { updatedAt: now } },
       { returnDocument: "after" }
     );
