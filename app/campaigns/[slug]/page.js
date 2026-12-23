@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Clock3, Info, PackageCheck, ShieldCheck, Users } from "lucide-react";
 import SiteHeader from "../../../components/site-header";
 import { getPublishedCampaignBySlug } from "@/lib/public-campaigns";
+import { getSession } from "@/lib/auth";
+import CampaignJoinForm from "@/components/campaign-join-form";
 
 const campaigns = {
   "portable-mini-blender": { name: "Portable mini blender", category: "Home & kitchen", price: "৳ 1,250", oldPrice: "৳ 1,690", joined: 68, target: 100, days: 8, image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=1400&q=90", summary: "A compact rechargeable blender for smoothies, shakes and everyday use.", estimatedProduct: "৳ 950", estimatedImport: "৳ 180", estimatedService: "৳ 120" },
@@ -14,15 +16,20 @@ export default async function CampaignDetailPage({ params }) {
   const { slug } = await params;
   let campaign = campaigns[slug];
   let live = false;
+  let campaignId = null;
+  let maxQuantity = 0;
   try {
     const record = await getPublishedCampaignBySlug(slug);
     if (record) {
       live = true;
+      campaignId = String(record._id);
+      maxQuantity = Number(record.maxQuantity || 0);
       campaign = { name: record.name, category: record.category, price: "৳ " + Number(record.price).toLocaleString("en-BD"), oldPrice: "", joined: Number(record.quantityCommitted || 0), target: Number(record.moq), days: Math.max(0, Math.ceil((new Date(record.deadline).getTime() - Date.now()) / 86400000)), image: record.image || "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=90", summary: record.description, estimatedProduct: "To be confirmed", estimatedImport: "To be confirmed", estimatedService: "Included in estimate" };
     }
   } catch (error) { console.error("Could not load campaign:", error); }
   if (!campaign) notFound();
   const progress = Math.min(100, Math.round(campaign.joined / campaign.target * 100));
+  const session = await getSession();
 
   return <>
     <SiteHeader />
@@ -43,13 +50,12 @@ export default async function CampaignDetailPage({ params }) {
             <div className="progress-track"><span style={{width: progress + "%"}}/></div>
             <div className="detail-stats"><span><Users size={15}/>{campaign.joined} {live ? "units committed" : "joined"}</span><span><Clock3 size={15}/>{campaign.days} days left</span></div>
             <div className="detail-target"><span>Supplier quantity target</span><strong>{campaign.target} units</strong></div>
-            <button className="detail-disabled-button" disabled>Joining opens soon</button>
-            <p className="detail-disabled-note">Ordering and payment are not enabled in this preview.</p>
+            {live && campaignId ? <CampaignJoinForm campaignId={campaignId} unitPrice={Number(String(campaign.price).replace(/[^0-9.]/g, ""))} maxQuantity={maxQuantity} committed={campaign.joined} loginRequired={!session}/> : <><button className="detail-disabled-button" disabled>Demo campaign only</button><p className="detail-disabled-note">Only admin-published campaigns accept group orders.</p></>}
           </div>
           <div className="cost-card"><h2>{live ? "Price information" : "Estimated price breakdown"}</h2><p>{live ? "Admin-published estimated unit price" : "Illustrative per-unit estimate"}</p>{live ? <div><span>Cost breakdown</span><strong>Not published yet</strong></div> : <><div><span>Product estimate</span><strong>{campaign.estimatedProduct}</strong></div><div><span>Import & logistics</span><strong>{campaign.estimatedImport}</strong></div><div><span>Platform service</span><strong>{campaign.estimatedService}</strong></div></>}<div className="cost-total"><span>Estimated total</span><strong>{campaign.price}</strong></div><small><Info size={13}/> Final costs may change after supplier confirmation and freight reconciliation. Any approved change must be shown before final settlement.</small></div>
         </aside>
       </div>
-      <p className="campaign-detail-disclaimer">{live ? "This is an admin-published campaign. The displayed price is an estimate; joining and payment are not enabled yet." : "Demo campaign only. The product, prices, target, progress and cost breakdown are sample data, not a live offer."}</p>
+      <p className="campaign-detail-disclaimer">{live ? "This is an admin-published campaign. Joining reserves quantity only; payment and final settlement are not enabled yet." : "Demo campaign only. The product, prices, target, progress and cost breakdown are sample data, not a live offer."}</p>
     </main>
   </>;
 }
