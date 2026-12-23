@@ -29,6 +29,10 @@ export async function PATCH(request) {
     const order = await orders.findOne({ _id: new ObjectId(orderId) });
     if (!order) return NextResponse.json({ error: "Order not found." }, { status: 404 });
     if (order.status !== "joined") return NextResponse.json({ error: "Only joined orders can be changed." }, { status: 409 });
+    if (action === "cancel") {
+      const campaign = await getCollection(COLLECTIONS.campaigns).findOne({ _id: order.campaignId }, { projection: { supplierOrderStatus: 1 } });
+      if (campaign?.supplierOrderStatus === "confirmed") return NextResponse.json({ error: "This campaign has already been approved for supplier procurement. Contact the customer and handle the adjustment through a controlled refund workflow." }, { status: 409 });
+    }
     const nextStatus = action === "confirm" ? "confirmed" : "cancelled";
     const result = await orders.updateOne(
       { _id: order._id, status: "joined" },
