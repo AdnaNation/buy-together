@@ -145,3 +145,20 @@
 .admin-order-actions button:disabled{opacity:.5;cursor:wait}
 .admin-order-done{color:#879287;font-size:9px}
 @media(max-width:760px){.orders-page{padding:35px 20px 65px}.orders-heading{align-items:flex-start;flex-direction:column}.customer-order-card{grid-template-columns:64px minmax(0,1fr);gap:12px}.customer-order-image{width:64px;height:64px}.customer-order-total{grid-column:2;justify-items:start;padding-top:9px;border-top:1px solid #252e27}.admin-top-actions{flex-wrap:wrap}.admin-order-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}.admin-order-main{grid-column:1/-1}.admin-order-quantity{text-align:left}.admin-order-actions{justify-content:flex-end}.admin-order-row>.order-status{justify-self:start}}
+
+.admin-readiness-panel{margin-top:25px}
+.admin-readiness-list{display:grid}
+.admin-readiness-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.6fr) auto;align-items:center;gap:16px;padding:15px 20px;border-bottom:1px solid #252e27}
+.admin-readiness-row:last-child{border-bottom:0}
+.admin-readiness-row>div:first-child{display:grid;gap:5px;min-width:0}
+.admin-readiness-row>div:first-child strong{font-size:11px}
+.admin-readiness-row>div:first-child span{color:#8d998e;font-size:9px}
+.readiness-progress{height:5px;overflow:hidden;border-radius:10px;background:#29312a}
+.readiness-progress span{display:block;height:100%;border-radius:inherit;background:var(--green)}
+.admin-readiness-row button{padding:8px 10px;border:1px solid #40513e;border-radius:4px;background:#182219;color:var(--green);font-size:9px;font-weight:800;cursor:pointer}
+.admin-readiness-row button:disabled{opacity:.5;cursor:wait}
+.readiness-confirmed,.readiness-waiting{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:9px;font-weight:800}
+.readiness-confirmed{color:var(--green)}
+.readiness-waiting{color:#d5b779}
+.admin-readiness-note,.admin-readiness-empty{margin:0;padding:13px 20px;color:#849085;font-size:9px;line-height:1.7}
+@media(max-width:700px){.admin-readiness-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}.admin-readiness-row>div:first-child{grid-column:1/-1}.readiness-progress{grid-column:1/-1}.admin-readiness-row button{justify-self:end}}
