@@ -18,7 +18,7 @@ export default async function AdminPage() {
   return <>
     <SiteHeader />
     <main className="admin-page">
-      <div className="admin-topline"><div><p className="eyebrow">PLATFORM CONTROL</p><h1>Campaign management</h1><p>Manage product offers, supplier targets and campaign visibility.</p></div><Link className="button-primary" href="/admin/campaigns/new"><Plus size={17}/> New campaign</Link></div>
+      <div className="admin-topline"><div><p className="eyebrow">PLATFORM CONTROL</p><h1>Campaign management</h1><p>Manage product offers, supplier targets and campaign visibility.</p></div><div className="admin-top-actions"><Link className="button-secondary" href="/admin/orders">Manage orders</Link><Link className="button-primary" href="/admin/campaigns/new"><Plus size={17}/> New campaign</Link></div></div>
       <div className="admin-stats">
         <article><Package/><span>Total campaigns</span><strong>{campaigns.length}</strong></article>
         <article><CheckCircle2/><span>Published</span><strong>{count("published")}</strong></article>
@@ -28,7 +28,7 @@ export default async function AdminPage() {
       <section className="admin-table-panel"><div className="admin-table-heading"><h2>All campaigns</h2><span>{campaigns.length} records</span></div>
         {campaigns.length ? <div className="admin-campaign-list">{campaigns.map((campaign) => <article className="admin-campaign-row" key={campaign._id}><div className="admin-campaign-info"><strong>{campaign.name}</strong><span>{campaign.category} · MOQ {campaign.moq} · ৳{Number(campaign.price).toLocaleString("en-BD")}</span></div><span className={"admin-status status-" + campaign.status}>{campaign.status}</span><Link href={"/admin/campaigns/" + campaign._id} className="admin-edit-link"><Pencil size={15}/> Edit</Link><AdminCampaignStatus campaignId={campaign._id} status={campaign.status}/></article>)}</div> : <div className="admin-empty"><Package size={28}/><h3>No campaigns created yet</h3><p>Create your first product campaign to publish it on the storefront.</p><Link href="/admin/campaigns/new" className="button-primary"><Plus size={16}/> Create campaign</Link></div>}
       </section>
-      <p className="admin-note">Publishing a campaign does not place a supplier order or collect customer payments. Customer joining, inventory reservations and payment workflows will be added separately.</p>
+      <p className="admin-note">Publishing a campaign does not place a supplier order or collect customer payments. Customer reservations are managed separately under Manage orders.</p>
     </main>
   </>;
 }
