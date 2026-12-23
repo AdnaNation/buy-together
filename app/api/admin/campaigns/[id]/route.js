@@ -21,7 +21,14 @@ export async function PATCH(request, { params }) {
     if (!existing) return NextResponse.json({ error: "Campaign not found." }, { status: 404 });
     const body = await request.json();
 
-    if (body.action === "status") {
+    if (body.action === "supplier-order-confirm") {
+      const committed = Number(existing.quantityCommitted || 0);
+      const moq = Number(existing.moq || 0);
+      if (existing.status !== "published") return NextResponse.json({ error: "Only published campaigns can be approved for supplier procurement." }, { status: 409 });
+      if (moq < 1 || committed < moq) return NextResponse.json({ error: "The campaign has not reached its minimum order quantity yet." }, { status: 409 });
+      if (existing.supplierOrderStatus === "confirmed") return NextResponse.json({ error: "Supplier order was already approved." }, { status: 409 });
+      await campaigns.updateOne({ _id: existing._id, supplierOrderStatus: { $ne: "confirmed" } }, { $set: { supplierOrderStatus: "confirmed", supplierOrderApprovedAt: new Date(), supplierOrderApprovedBy: user._id, updatedAt: new Date(), updatedBy: user._id } });
+    } else if (body.action === "status") {
       const allowed = ["draft", "published", "paused", "cancelled"];
       if (!allowed.includes(body.status)) return NextResponse.json({ error: "Invalid campaign status." }, { status: 400 });
       if (existing.status === "cancelled" && body.status !== "cancelled") return NextResponse.json({ error: "Cancelled campaigns cannot be reactivated. Create a new campaign instead." }, { status: 409 });
