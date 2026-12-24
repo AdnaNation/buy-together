@@ -12,6 +12,8 @@ const campaigns = {
   "minimal-everyday-backpack": { name: "Minimal everyday backpack", category: "Fashion & accessories", price: "৳ 1,450", oldPrice: "৳ 1,850", joined: 43, target: 100, days: 12, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1400&q=90", summary: "A versatile everyday backpack for commuting, study and travel.", estimatedProduct: "৳ 1,100", estimatedImport: "৳ 220", estimatedService: "৳ 130" },
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function CampaignDetailPage({ params }) {
   const { slug } = await params;
   let campaign = campaigns[slug];
