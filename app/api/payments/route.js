@@ -34,13 +34,15 @@ export async function POST(request) {
     const depositPercent = Number(order.depositPercent || config.depositPercent);
     const due = getDepositDue(order, depositPercent);
     const payments = await getCollection(COLLECTIONS.payments);
-    const existingPayments = await payments.find({ orderId: order._id }).toArray();
-    const counted = existingPayments.filter((p) => ["pending", "approved"].includes(p.status)).reduce((sum, p) => sum + Number(p.amount || 0), 0);
-    const outstanding = Math.max(0, due - counted);
-    if (amount > outstanding) return NextResponse.json({ error: "Amount exceeds the remaining deposit due of ৳" + outstanding.toLocaleString("en-BD") + "." }, { status: 400 });
+    const orders = await getCollection(COLLECTIONS.orders);
+    const now = new Date();
+    const reservation = await orders.updateOne(
+      { _id: order._id, userId: new ObjectId(session.id), status: "confirmed", $expr: { $lte: [{ $add: [{ $ifNull: ["$paymentReservedTotal", 0] }, amount] }, due] } },
+      { $inc: { paymentReservedTotal: amount }, $set: { paymentStatus: "pending_review", depositPercent, depositDue: due, updatedAt: now } }
+    );
+    if (!reservation.modifiedCount) return NextResponse.json({ error: "This payment would exceed the remaining deposit due. Refresh the page and try again." }, { status: 409 });
     const transactionKey = method + ":" + transactionId.toLowerCase();
     try { await payments.createIndex({ transactionKey: 1 }, { unique: true, name: "unique_payment_transaction" }); } catch (indexError) { console.error("Payment transaction index setup failed:", indexError); }
-    const now = new Date();
     const payment = {
       orderId: order._id, orderNumber: order.orderNumber, userId: order.userId,
       method, methodLabel: methodConfig.label, senderNumber, transactionId, transactionKey,
@@ -50,9 +52,9 @@ export async function POST(request) {
     };
     try {
       const result = await payments.insertOne(payment);
-      await getCollection(COLLECTIONS.orders).updateOne({ _id: order._id }, { $set: { paymentStatus: "pending_review", depositPercent, depositDue: due, updatedAt: now } });
       return NextResponse.json({ success: true, payment: { ...payment, _id: String(result.insertedId), orderId: String(order._id), userId: String(order.userId), createdAt: now.toISOString() } }, { status: 201 });
     } catch (error) {
+      await orders.updateOne({ _id: order._id }, { $inc: { paymentReservedTotal: -amount }, $set: { updatedAt: new Date() } });
       if (error?.code === 11000) return NextResponse.json({ error: "This transaction/reference ID has already been submitted." }, { status: 409 });
       throw error;
     }
