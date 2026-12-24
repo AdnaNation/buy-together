@@ -43,7 +43,7 @@ export default async function HomePage() {
       <section className="campaign-section section-shell" id="campaigns">
         <div className="section-heading"><div><p className="eyebrow">JOIN THE NEXT BIG ORDER</p><h2>Open group campaigns</h2><p className="section-description">A few people can start a group. A community can unlock a better deal.</p></div><Link href="/campaigns" className="text-link">View all campaigns <ArrowUpRight size={16}/></Link></div>
         <div className="campaign-grid">{featuredCampaigns.map((campaign) => <CampaignCard key={campaign.slug} campaign={campaign} />)}</div>
-        <p className="demo-note">{liveCampaigns.length ? "Live campaigns are admin-published. Prices are estimates and no orders or payments are accepted yet." : "Preview only: products, prices and participant counts are illustrative, not live offers."}</p>
+        <p className="demo-note">{liveCampaigns.length ? "Live campaigns are admin-published. Prices are estimates; deposits are requested only after admin confirmation." : "Preview only: products, prices and participant counts are illustrative, not live offers."}</p>
       </section>
       <section className="how-section" id="how-it-works"><div className="section-shell">
         <div className="section-heading"><div><p className="eyebrow">SIMPLE FROM START TO DELIVERY</p><h2>How group buying works</h2></div><span className="section-side-note">You choose what to buy.<br/>We coordinate the journey.</span></div>
