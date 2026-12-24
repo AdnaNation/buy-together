@@ -12,7 +12,8 @@ export async function GET() {
   try {
     const { user } = await requireAdmin();
     if (!user) return NextResponse.json({ error: "Admin access required." }, { status: 403 });
-    const payments = await getCollection(COLLECTIONS.payments).find({}).sort({ createdAt: -1 }).limit(500).toArray();
+    const collection = await getCollection(COLLECTIONS.payments);
+    const payments = await collection.find({}).sort({ createdAt: -1 }).limit(500).toArray();
     return NextResponse.json({ payments: payments.map((p) => ({ ...p, _id: String(p._id), orderId: String(p.orderId), userId: String(p.userId), createdAt: p.createdAt.toISOString(), updatedAt: p.updatedAt.toISOString() })) });
   } catch (error) {
     console.error("Admin payment list failed:", error);
