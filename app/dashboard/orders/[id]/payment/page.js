@@ -19,12 +19,14 @@ export default async function OrderPaymentPage({ params }) {
   const session = await getSession();
   if (!session?.id || !ObjectId.isValid(session.id)) redirect("/login");
   if (!ObjectId.isValid(id)) notFound();
-  const order = await getCollection(COLLECTIONS.orders).findOne({ _id: new ObjectId(id), userId: new ObjectId(session.id) });
+  const orders = await getCollection(COLLECTIONS.orders);
+  const order = await orders.findOne({ _id: new ObjectId(id), userId: new ObjectId(session.id) });
   if (!order) notFound();
   const config = getPaymentConfig();
   const depositPercent = Number(order.depositPercent || config.depositPercent);
   const due = getDepositDue(order, depositPercent);
-  const payments = await getCollection(COLLECTIONS.payments).find({ orderId: order._id }).sort({ createdAt: -1 }).toArray();
+  const paymentCollection = await getCollection(COLLECTIONS.payments);
+  const payments = await paymentCollection.find({ orderId: order._id }).sort({ createdAt: -1 }).toArray();
   const counted = payments.filter((p) => ["pending", "approved"].includes(p.status)).reduce((sum, p) => sum + Number(p.amount || 0), 0);
   const approved = payments.filter((p) => p.status === "approved").reduce((sum, p) => sum + Number(p.amount || 0), 0);
   return <><SiteHeader/><main className="orders-page payment-page">
