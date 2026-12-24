@@ -31,8 +31,9 @@ export async function POST(request) {
     const methodConfig = config.methods[method];
     if (!methodConfig.number) return NextResponse.json({ error: "This payment method is not configured yet. Please contact support." }, { status: 503 });
 
-    const due = getDepositDue(order, config.depositPercent);
-    const payments = getCollection(COLLECTIONS.payments);
+    const depositPercent = Number(order.depositPercent || config.depositPercent);
+    const due = getDepositDue(order, depositPercent);
+    const payments = await getCollection(COLLECTIONS.payments);
     const existingPayments = await payments.find({ orderId: order._id }).toArray();
     const counted = existingPayments.filter((p) => ["pending", "approved"].includes(p.status)).reduce((sum, p) => sum + Number(p.amount || 0), 0);
     const outstanding = Math.max(0, due - counted);
