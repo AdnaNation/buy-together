@@ -7,6 +7,7 @@ import { getSession } from "@/lib/auth";
 import { getCollection } from "@/lib/mongodb";
 import { COLLECTIONS } from "@/lib/collections";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Your dashboard | Buy Together" };
 
 export default async function DashboardPage() {
