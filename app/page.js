@@ -16,6 +16,8 @@ const steps = [
   ["04", "Settle and receive", "Review the final cost breakdown, complete payment and get your order."],
 ];
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   let liveCampaigns = [];
   try { liveCampaigns = await getPublishedCampaigns(); } catch (error) { console.error("Could not load published campaigns:", error); }
