@@ -4,6 +4,7 @@ import { COLLECTIONS } from "@/lib/collections";
 import { requireAdmin, campaignToClient } from "@/lib/admin";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 function slugify(value) {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
@@ -35,7 +36,8 @@ export async function GET() {
   try {
     const { user } = await requireAdmin();
     if (!user) return NextResponse.json({ error: "Admin access required." }, { status: 403 });
-    const campaigns = await getCollection(COLLECTIONS.campaigns).find({}).sort({ updatedAt: -1 }).limit(200).toArray();
+    const collection = await getCollection(COLLECTIONS.campaigns);
+    const campaigns = await collection.find({}).sort({ updatedAt: -1 }).limit(200).toArray();
     return NextResponse.json({ campaigns: campaigns.map(campaignToClient) });
   } catch (error) {
     console.error("Admin campaign list failed:", error);

@@ -12,6 +12,8 @@ const campaigns = {
   "minimal-everyday-backpack": { name: "Minimal everyday backpack", category: "Fashion & accessories", price: "৳ 1,450", oldPrice: "৳ 1,850", joined: 43, target: 100, days: 12, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1400&q=90", summary: "A versatile everyday backpack for commuting, study and travel.", estimatedProduct: "৳ 1,100", estimatedImport: "৳ 220", estimatedService: "৳ 130" },
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function CampaignDetailPage({ params }) {
   const { slug } = await params;
   let campaign = campaigns[slug];
@@ -55,7 +57,7 @@ export default async function CampaignDetailPage({ params }) {
           <div className="cost-card"><h2>{live ? "Price information" : "Estimated price breakdown"}</h2><p>{live ? "Admin-published estimated unit price" : "Illustrative per-unit estimate"}</p>{live ? <div><span>Cost breakdown</span><strong>Not published yet</strong></div> : <><div><span>Product estimate</span><strong>{campaign.estimatedProduct}</strong></div><div><span>Import & logistics</span><strong>{campaign.estimatedImport}</strong></div><div><span>Platform service</span><strong>{campaign.estimatedService}</strong></div></>}<div className="cost-total"><span>Estimated total</span><strong>{campaign.price}</strong></div><small><Info size={13}/> Final costs may change after supplier confirmation and freight reconciliation. Any approved change must be shown before final settlement.</small></div>
         </aside>
       </div>
-      <p className="campaign-detail-disclaimer">{live ? "This is an admin-published campaign. Joining reserves quantity only; payment and final settlement are not enabled yet." : "Demo campaign only. The product, prices, target, progress and cost breakdown are sample data, not a live offer."}</p>
+      <p className="campaign-detail-disclaimer">{live ? "This is an admin-published campaign. Joining reserves quantity only. Deposit submission becomes available after an admin confirms your order." : "Demo campaign only. The product, prices, target, progress and cost breakdown are sample data, not a live offer."}</p>
     </main>
   </>;
 }

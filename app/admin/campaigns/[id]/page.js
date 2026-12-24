@@ -14,7 +14,8 @@ export default async function EditCampaignPage({ params }) {
   if (!user) redirect("/dashboard");
   const { id } = await params;
   if (!ObjectId.isValid(id)) notFound();
-  const campaign = await getCollection(COLLECTIONS.campaigns).findOne({ _id: new ObjectId(id) });
+  const campaigns = await getCollection(COLLECTIONS.campaigns);
+  const campaign = await campaigns.findOne({ _id: new ObjectId(id) });
   if (!campaign) notFound();
   return <><SiteHeader/><main className="admin-page admin-editor-page"><AdminCampaignForm initialCampaign={campaignToClient(campaign)}/></main></>;
 }

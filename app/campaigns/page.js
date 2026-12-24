@@ -9,6 +9,8 @@ const campaigns = [
   { slug: "minimal-everyday-backpack", name: "Minimal everyday backpack", category: "Fashion & accessories", price: "৳ 1,450", oldPrice: "৳ 1,850", joined: 43, target: 100, days: 12, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85", tag: "New campaign" },
 ];
 
+export const dynamic = "force-dynamic";
+
 export default async function CampaignsPage() {
   let liveCampaigns = [];
   try { liveCampaigns = await getPublishedCampaigns(); } catch (error) { console.error("Could not load published campaigns:", error); }
@@ -19,11 +21,11 @@ export default async function CampaignsPage() {
       <section className="campaigns-intro">
         <p className="eyebrow">DISCOVER TOGETHER</p>
         <h1>Group buying campaigns</h1>
-        <p>Join an open group order and help the community reach supplier minimum quantities. Published campaigns appear here when available. Customer joining and payments are not enabled yet.</p>
+        <p>Join an open group order and help the community reach supplier minimum quantities. Published campaigns appear here when available. Join a campaign to reserve your quantity; deposits open after admin confirmation.</p>
       </section>
       <div className="campaigns-toolbar"><span><strong>{visibleCampaigns.length} campaigns</strong> · {liveCampaigns.length ? "Published catalogue" : "Preview catalogue"}</span><span>Sort: Featured <ArrowUpRight size={13}/></span></div>
       <div className="campaigns-grid">{visibleCampaigns.map((campaign) => <CampaignCard key={campaign.slug} campaign={campaign} />)}</div>
-      <p className="campaigns-disclaimer">{liveCampaigns.length ? "Prices are estimates. No orders or payments can be placed yet." : "Illustrative products, prices, participant counts and deadlines only. No orders or payments can be placed yet."}</p>
+      <p className="campaigns-disclaimer">{liveCampaigns.length ? "Prices are estimates. Reservations are accepted for published campaigns; deposits open after admin confirmation." : "Illustrative products, prices, participant counts and deadlines only. Demo campaigns cannot accept orders."}</p>
     </main>
   </>;
 }

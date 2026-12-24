@@ -7,17 +7,21 @@ import { getSession } from "@/lib/auth";
 import { getCollection } from "@/lib/mongodb";
 import { COLLECTIONS } from "@/lib/collections";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Your dashboard | Buy Together" };
 
 export default async function DashboardPage() {
   const session = await getSession();
   if (!session) redirect("/login");
 
-  const currentUser = await getCollection(COLLECTIONS.users).findOne({ _id: new ObjectId(session.id) }, { projection: { role: 1 } });
-  const orderCount = await getCollection(COLLECTIONS.orders).countDocuments({ userId: new ObjectId(session.id) });
+  const users = await getCollection(COLLECTIONS.users);
+  const ordersCollection = await getCollection(COLLECTIONS.orders);
+  const currentUser = await users.findOne({ _id: new ObjectId(session.id) }, { projection: { role: 1 } });
+  const orderCount = await ordersCollection.countDocuments({ userId: new ObjectId(session.id) });
   let businessName = null;
   if (session.accountType === "business") {
-    const profile = await getCollection(COLLECTIONS.businessProfiles).findOne(
+    const profiles = await getCollection(COLLECTIONS.businessProfiles);
+    const profile = await profiles.findOne(
       { userId: new ObjectId(session.id) },
       { projection: { businessName: 1 } }
     );
@@ -59,7 +63,7 @@ export default async function DashboardPage() {
             <span className="dashboard-muted">Profile created · {session.accountType}</span>
           </section>
         </div>
-        <p className="dashboard-footnote">Campaign reservations are visible in your order history. Payments, business verification and final import settlement will be added in later stages.</p>
+        <p className="dashboard-footnote">Campaign reservations and manual deposit submissions are visible in your order history. Deposits remain pending until an administrator verifies them. Business verification and final import settlement will be added in later stages.</p>
       </main>
     </>
   );

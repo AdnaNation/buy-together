@@ -12,7 +12,8 @@ export async function GET() {
   try {
     const session = await getSession();
     if (!session?.id || !ObjectId.isValid(session.id)) return NextResponse.json({ error: "Please log in." }, { status: 401 });
-    const orders = await getCollection(COLLECTIONS.orders).find({ userId: new ObjectId(session.id) }).sort({ createdAt: -1 }).limit(100).toArray();
+    const ordersCollection = await getCollection(COLLECTIONS.orders);
+    const orders = await ordersCollection.find({ userId: new ObjectId(session.id) }).sort({ createdAt: -1 }).limit(100).toArray();
     return NextResponse.json({ orders: orders.map((order) => ({ ...order, _id: String(order._id), userId: String(order.userId), campaignId: String(order.campaignId), createdAt: order.createdAt.toISOString(), updatedAt: order.updatedAt.toISOString() })) });
   } catch (error) {
     console.error("Customer orders load failed:", error);
