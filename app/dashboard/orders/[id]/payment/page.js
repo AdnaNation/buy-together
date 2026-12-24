@@ -22,7 +22,8 @@ export default async function OrderPaymentPage({ params }) {
   const order = await getCollection(COLLECTIONS.orders).findOne({ _id: new ObjectId(id), userId: new ObjectId(session.id) });
   if (!order) notFound();
   const config = getPaymentConfig();
-  const due = getDepositDue(order, config.depositPercent);
+  const depositPercent = Number(order.depositPercent || config.depositPercent);
+  const due = getDepositDue(order, depositPercent);
   const payments = await getCollection(COLLECTIONS.payments).find({ orderId: order._id }).sort({ createdAt: -1 }).toArray();
   const counted = payments.filter((p) => ["pending", "approved"].includes(p.status)).reduce((sum, p) => sum + Number(p.amount || 0), 0);
   const approved = payments.filter((p) => p.status === "approved").reduce((sum, p) => sum + Number(p.amount || 0), 0);
@@ -31,7 +32,7 @@ export default async function OrderPaymentPage({ params }) {
     <div className="orders-heading"><div><p className="eyebrow">ORDER PAYMENT</p><h1>Deposit payment</h1><p>{order.orderNumber} · {order.campaign?.name || "Group purchase"}</p></div><span className="account-pill"><ShieldCheck size={15}/> Manual verification</span></div>
     <section className="payment-summary">
       <div><span>Order estimate</span><strong>৳{Number(order.estimatedTotal).toLocaleString("en-BD")}</strong></div>
-      <div><span>Deposit target ({config.depositPercent}%)</span><strong>৳{due.toLocaleString("en-BD")}</strong></div>
+      <div><span>Deposit target ({depositPercent}%)</span><strong>৳{due.toLocaleString("en-BD")}</strong></div>
       <div><span>Approved so far</span><strong>৳{approved.toLocaleString("en-BD")}</strong></div>
       <div><span>Awaiting / remaining</span><strong>৳{Math.max(0,due-counted).toLocaleString("en-BD")}</strong></div>
     </section>
