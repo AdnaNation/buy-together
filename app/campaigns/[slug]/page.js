@@ -55,7 +55,7 @@ export default async function CampaignDetailPage({ params }) {
           <div className="cost-card"><h2>{live ? "Price information" : "Estimated price breakdown"}</h2><p>{live ? "Admin-published estimated unit price" : "Illustrative per-unit estimate"}</p>{live ? <div><span>Cost breakdown</span><strong>Not published yet</strong></div> : <><div><span>Product estimate</span><strong>{campaign.estimatedProduct}</strong></div><div><span>Import & logistics</span><strong>{campaign.estimatedImport}</strong></div><div><span>Platform service</span><strong>{campaign.estimatedService}</strong></div></>}<div className="cost-total"><span>Estimated total</span><strong>{campaign.price}</strong></div><small><Info size={13}/> Final costs may change after supplier confirmation and freight reconciliation. Any approved change must be shown before final settlement.</small></div>
         </aside>
       </div>
-      <p className="campaign-detail-disclaimer">{live ? "This is an admin-published campaign. Joining reserves quantity only; payment and final settlement are not enabled yet." : "Demo campaign only. The product, prices, target, progress and cost breakdown are sample data, not a live offer."}</p>
+      <p className="campaign-detail-disclaimer">{live ? "This is an admin-published campaign. Joining reserves quantity only. Deposit submission becomes available after an admin confirms your order." : "Demo campaign only. The product, prices, target, progress and cost breakdown are sample data, not a live offer."}</p>
     </main>
   </>;
 }
