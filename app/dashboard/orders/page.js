@@ -15,7 +15,8 @@ const statusLabels = { joined: "Joined · awaiting review", confirmed: "Order co
 export default async function CustomerOrdersPage() {
   const session = await getSession();
   if (!session?.id || !ObjectId.isValid(session.id)) redirect("/login");
-  const orders = await getCollection(COLLECTIONS.orders).find({ userId: new ObjectId(session.id) }).sort({ createdAt: -1 }).limit(100).toArray();
+  const ordersCollection = await getCollection(COLLECTIONS.orders);
+  const orders = await ordersCollection.find({ userId: new ObjectId(session.id) }).sort({ createdAt: -1 }).limit(100).toArray();
   return <><SiteHeader/><main className="orders-page">
     <Link href="/dashboard" className="orders-back"><ArrowLeft size={15}/> Account dashboard</Link>
     <div className="orders-heading"><div><p className="eyebrow">YOUR ACCOUNT</p><h1>Your group purchases</h1><p>Track each campaign you have joined and its latest status.</p></div><Link href="/campaigns" className="button-primary"><ShoppingBag size={16}/> Explore campaigns</Link></div>
