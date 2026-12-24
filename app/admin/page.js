@@ -13,7 +13,8 @@ export const metadata = { title: "Admin | Buy Together" };
 export default async function AdminPage() {
   const { user } = await requireAdmin();
   if (!user) redirect("/dashboard");
-  const campaigns = (await getCollection(COLLECTIONS.campaigns).find({}).sort({ updatedAt: -1 }).limit(200).toArray()).map(campaignToClient);
+  const collection = await getCollection(COLLECTIONS.campaigns);
+  const campaigns = (await collection.find({}).sort({ updatedAt: -1 }).limit(200).toArray()).map(campaignToClient);
   const count = (status) => campaigns.filter((item) => item.status === status).length;
   return <>
     <SiteHeader />
