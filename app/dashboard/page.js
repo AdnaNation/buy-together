@@ -13,11 +13,14 @@ export default async function DashboardPage() {
   const session = await getSession();
   if (!session) redirect("/login");
 
-  const currentUser = await getCollection(COLLECTIONS.users).findOne({ _id: new ObjectId(session.id) }, { projection: { role: 1 } });
-  const orderCount = await getCollection(COLLECTIONS.orders).countDocuments({ userId: new ObjectId(session.id) });
+  const users = await getCollection(COLLECTIONS.users);
+  const ordersCollection = await getCollection(COLLECTIONS.orders);
+  const currentUser = await users.findOne({ _id: new ObjectId(session.id) }, { projection: { role: 1 } });
+  const orderCount = await ordersCollection.countDocuments({ userId: new ObjectId(session.id) });
   let businessName = null;
   if (session.accountType === "business") {
-    const profile = await getCollection(COLLECTIONS.businessProfiles).findOne(
+    const profiles = await getCollection(COLLECTIONS.businessProfiles);
+    const profile = await profiles.findOne(
       { userId: new ObjectId(session.id) },
       { projection: { businessName: 1 } }
     );
