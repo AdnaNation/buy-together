@@ -42,6 +42,7 @@ export async function PATCH(request) {
     const all = await payments.find({ orderId: order._id }).toArray();
     const approved = all.filter((p) => p._id.equals(payment._id) ? action === "approve" : p.status === "approved").reduce((sum, p) => sum + Number(p.amount || 0), 0);
     const pending = all.some((p) => p._id.equals(payment._id) ? false : p.status === "pending");
+    if (action === "reject") await orders.updateOne({ _id: order._id, paymentReservedTotal: { $gte: Number(payment.amount) } }, { $inc: { paymentReservedTotal: -Number(payment.amount) } });
     const due = getDepositDue(order, Number(order.depositPercent || getPaymentConfig().depositPercent));
     const paymentStatus = approved >= due ? "paid" : pending ? "pending_review" : approved > 0 ? "partially_paid" : "rejected";
     await orders.updateOne({ _id: order._id }, { $set: { paymentStatus, amountPaid: approved, depositDue: due, updatedAt: now } });
