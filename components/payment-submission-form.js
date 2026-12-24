@@ -23,7 +23,7 @@ export default function PaymentSubmissionForm({ orderId, due, alreadyCounted, me
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not submit payment.");
       setSuccess("Payment submitted for verification. Reference: " + data.payment._id.slice(-8).toUpperCase());
-      setTransactionId(""); setSenderNumber("");
+      setTransactionId(""); setSenderNumber(""); setAmount(String(Math.max(0, outstanding - Number(amount))));
       router.refresh();
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }
