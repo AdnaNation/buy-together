@@ -29,11 +29,11 @@ export async function PATCH(request) {
     const action = String(body.action || "");
     const note = String(body.note || "").trim().slice(0, 500);
     if (!ObjectId.isValid(paymentId) || !["approve", "reject"].includes(action)) return NextResponse.json({ error: "Invalid payment review action." }, { status: 400 });
-    const payments = getCollection(COLLECTIONS.payments);
+    const payments = await getCollection(COLLECTIONS.payments);
     const payment = await payments.findOne({ _id: new ObjectId(paymentId) });
     if (!payment) return NextResponse.json({ error: "Payment submission not found." }, { status: 404 });
     if (payment.status !== "pending") return NextResponse.json({ error: "This payment has already been reviewed." }, { status: 409 });
-    const orders = getCollection(COLLECTIONS.orders);
+    const orders = await getCollection(COLLECTIONS.orders);
     const order = await orders.findOne({ _id: payment.orderId });
     if (!order) return NextResponse.json({ error: "Related order no longer exists." }, { status: 404 });
     const now = new Date();
@@ -42,7 +42,7 @@ export async function PATCH(request) {
     const all = await payments.find({ orderId: order._id }).toArray();
     const approved = all.filter((p) => p._id.equals(payment._id) ? action === "approve" : p.status === "approved").reduce((sum, p) => sum + Number(p.amount || 0), 0);
     const pending = all.some((p) => p._id.equals(payment._id) ? false : p.status === "pending");
-    const due = getDepositDue(order, getPaymentConfig().depositPercent);
+    const due = getDepositDue(order, Number(order.depositPercent || getPaymentConfig().depositPercent));
     const paymentStatus = approved >= due ? "paid" : pending ? "pending_review" : approved > 0 ? "partially_paid" : "rejected";
     await orders.updateOne({ _id: order._id }, { $set: { paymentStatus, amountPaid: approved, depositDue: due, updatedAt: now } });
     return NextResponse.json({ success: true, status: action === "approve" ? "approved" : "rejected", orderPaymentStatus: paymentStatus });
