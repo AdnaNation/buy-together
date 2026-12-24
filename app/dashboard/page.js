@@ -59,7 +59,7 @@ export default async function DashboardPage() {
             <span className="dashboard-muted">Profile created · {session.accountType}</span>
           </section>
         </div>
-        <p className="dashboard-footnote">Campaign reservations are visible in your order history. Payments, business verification and final import settlement will be added in later stages.</p>
+        <p className="dashboard-footnote">Campaign reservations and manual deposit submissions are visible in your order history. Deposits remain pending until an administrator verifies them. Business verification and final import settlement will be added in later stages.</p>
       </main>
     </>
   );
