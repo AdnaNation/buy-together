@@ -27,7 +27,7 @@ Copy `.env.example` to `.env.local` and set:
 
 - `MONGODB_URI`: MongoDB connection string
 - `MONGODB_DB`: database name (defaults to `buy_together`)
-- `AUTH_SECRET`: a private random secret of at least 32 characters
+- `AUTH_SECRET`: a private random secret of at least 32 characters\n- `PAYMENT_DEPOSIT_PERCENT`: deposit target percentage (defaults to 30)\n- `BKASH_PAYMENT_NUMBER`, `BKASH_ACCOUNT_NAME`, `BKASH_ACCOUNT_TYPE`: bKash receiving account details\n- `NAGAD_PAYMENT_NUMBER`, `NAGAD_ACCOUNT_NAME`, `NAGAD_ACCOUNT_TYPE`: Nagad receiving account details\n- `BANK_NAME`, `BANK_ACCOUNT_NUMBER`, `BANK_ACCOUNT_NAME`: optional bank transfer details
 
 Generate a secret with:
 
@@ -65,7 +65,7 @@ Configure MongoDB and `AUTH_SECRET` before testing registration or login.
 - Admin order review is available at `/admin/orders`; admins can confirm or cancel joined reservations. Cancelling releases the reserved campaign quantity.
 - Admins can approve a campaign for manual supplier procurement only after its committed quantity reaches MOQ. This records an approval; it does not transmit a purchase order or payment.
 - Orders store a snapshot of the campaign name, unit price and estimated total at the time of joining.
-- Joining does not collect money or automatically place a supplier order. Payment, final settlement, refunds and supplier procurement remain future stages.
+- Joining does not collect money or automatically place a supplier order.\n\n## Manual deposits and payment verification\n\n- After an admin confirms an individual order, the customer can open `/dashboard/orders/[orderId]/payment` and submit a bKash, Nagad or bank transfer reference.\n- The default deposit target is 30% of the estimated order total; set `PAYMENT_DEPOSIT_PERCENT` to change it. The percentage and target are snapshotted when the first payment is submitted.\n- Configure the receiving account details in Vercel environment variables (see `.env.example`). Unconfigured methods are disabled.\n- Customers can submit partial deposits up to the remaining target. Pending submissions count against the remaining amount to prevent accidental over-submission.\n- Admins verify transaction references manually at `/admin/payments`. Approval updates the order payment balance; rejection leaves the amount outstanding.\n- Transaction references are unique per payment method. This is a manual proof-of-payment workflow, not an automatic gateway integration. Never ask customers for PINs, OTPs or passwords.\n- Final landed-cost settlement, refunds and automated provider APIs remain future work.
 
 ## Initial roadmap
 
@@ -78,4 +78,4 @@ Configure MongoDB and `AUTH_SECRET` before testing registration or login.
 
 ## Important
 
-When no admin-published campaigns are available, the storefront falls back to clearly labeled illustrative campaign data. Admin-published campaign prices are estimates; customer orders are reservations only, and payment collection and supplier/import execution are not enabled yet. Business account registration does not verify a business or grant administrative privileges.
+When no admin-published campaigns are available, the storefront falls back to clearly labeled illustrative campaign data. Admin-published campaign prices are estimates; customer orders are reservations, and manual deposits are only accepted after admin confirmation and remain unverified until approved. Supplier/import execution is not automated. Business account registration does not verify a business or grant administrative privileges.
