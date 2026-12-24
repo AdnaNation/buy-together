@@ -22,7 +22,7 @@ export async function POST(request) {
     if (!["bkash", "nagad", "bank"].includes(method)) return NextResponse.json({ error: "Choose a supported payment method." }, { status: 400 });
     if (senderNumber.length < 6 || senderNumber.length > 40) return NextResponse.json({ error: "Enter a valid sender phone or account reference." }, { status: 400 });
     if (transactionId.length < 5 || transactionId.length > 100 || !/^[a-zA-Z0-9-]+$/.test(transactionId)) return NextResponse.json({ error: "Enter a valid transaction/reference ID." }, { status: 400 });
-    if (!Number.isFinite(amount) || amount < 1 || amount > 100000000) return NextResponse.json({ error: "Enter a valid payment amount." }, { status: 400 });
+    if (!Number.isInteger(amount) || amount < 1 || amount > 100000000) return NextResponse.json({ error: "Enter a valid payment amount." }, { status: 400 });
 
     const order = await getCollection(COLLECTIONS.orders).findOne({ _id: new ObjectId(orderId), userId: new ObjectId(session.id) });
     if (!order) return NextResponse.json({ error: "Order not found." }, { status: 404 });
@@ -49,7 +49,7 @@ export async function POST(request) {
     };
     try {
       const result = await payments.insertOne(payment);
-      await getCollection(COLLECTIONS.orders).updateOne({ _id: order._id }, { $set: { paymentStatus: "pending_review", updatedAt: now } });
+      await getCollection(COLLECTIONS.orders).updateOne({ _id: order._id }, { $set: { paymentStatus: "pending_review", depositPercent, depositDue: due, updatedAt: now } });
       return NextResponse.json({ success: true, payment: { ...payment, _id: String(result.insertedId), orderId: String(order._id), userId: String(order.userId), createdAt: now.toISOString() } }, { status: 201 });
     } catch (error) {
       if (error?.code === 11000) return NextResponse.json({ error: "This transaction/reference ID has already been submitted." }, { status: 409 });
