@@ -40,7 +40,7 @@ export async function POST(request) {
     if (existing) return NextResponse.json({ error: "This purchase order already belongs to an active import batch." }, { status: 409 });
     const cost = {};
     for (const field of costFields) {
-      const value = money(body[field]);
+      const value = money(body.estimatedCosts?.[field] ?? body[field]);
       if (value === null) return NextResponse.json({ error: "Invalid cost value: " + field }, { status: 400 });
       cost[field] = value;
     }
@@ -78,7 +78,7 @@ export async function PATCH(request) {
     if (!existing) return NextResponse.json({ error: "Import batch not found." }, { status: 404 });
     if (existing.status === "completed") return NextResponse.json({ error: "Completed import batches are locked." }, { status: 409 });
     const currentIndex = statuses.indexOf(existing.status), nextIndex = statuses.indexOf(body.status);
-    if (body.status !== "on_hold" && body.status !== "completed" && (nextIndex < currentIndex || (body.status !== "planning" && nextIndex > currentIndex + 1))) return NextResponse.json({ error: "Move the import batch one stage at a time." }, { status: 409 });
+    const resumeFromHold = existing.status === "on_hold" && body.status === "planning";\n    if (!resumeFromHold && body.status !== "on_hold" && (nextIndex < currentIndex || nextIndex > currentIndex + 1)) return NextResponse.json({ error: "Move the import batch one stage at a time." }, { status: 409 });
     const estimatedCosts = {};
     const actualCosts = {};
     for (const field of costFields) {
