@@ -14,7 +14,7 @@ export default async function AdminOrdersPage() {
   if (!user) redirect("/dashboard");
   return <><SiteHeader/><main className="admin-page">
     <Link href="/admin" className="orders-back"><ArrowLeft size={15}/> Campaign management</Link>
-    <div className="admin-topline"><div><p className="eyebrow">PLATFORM CONTROL</p><h1>Group purchase orders</h1><p>Review customer reservations and confirm or cancel individual orders.</p></div><div className="admin-top-actions"><Link className="button-secondary" href="/admin/payments">Verify payments</Link><ClipboardList size={30}/></div></div>
+    <div className="admin-topline"><div><p className="eyebrow">PLATFORM CONTROL</p><h1>Group purchase orders</h1><p>Review customer reservations and confirm or cancel individual orders.</p></div><div className="admin-top-actions"><Link className="button-secondary" href="/admin/payments">Verify payments</Link><Link className="button-secondary" href="/admin/procurement">Purchase orders</Link><ClipboardList size={30}/></div></div>
     <AdminCampaignReadiness/>
     <AdminOrdersTable/>
     <p className="admin-note">Confirming an order here records an admin review only. It does not pay a supplier or initiate an import. Customer-submitted deposits are reviewed separately under Verify payments.</p>
