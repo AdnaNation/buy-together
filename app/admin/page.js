@@ -19,7 +19,7 @@ export default async function AdminPage() {
   return <>
     <SiteHeader />
     <main className="admin-page">
-      <div className="admin-topline"><div><p className="eyebrow">PLATFORM CONTROL</p><h1>Campaign management</h1><p>Manage product offers, supplier targets and campaign visibility.</p></div><div className="admin-top-actions"><Link className="button-secondary" href="/admin/orders">Manage orders</Link><Link className="button-secondary" href="/admin/payments">Verify payments</Link><Link className="button-primary" href="/admin/campaigns/new"><Plus size={17}/> New campaign</Link></div></div>
+      <div className="admin-topline"><div><p className="eyebrow">PLATFORM CONTROL</p><h1>Campaign management</h1><p>Manage product offers, supplier targets and campaign visibility.</p></div><div className="admin-top-actions"><Link className="button-secondary" href="/admin/orders">Manage orders</Link><Link className="button-secondary" href="/admin/payments">Verify payments</Link><Link className="button-secondary" href="/admin/suppliers">Suppliers</Link><Link className="button-secondary" href="/admin/procurement">Purchase orders</Link><Link className="button-secondary" href="/admin/imports">Import batches</Link><Link className="button-primary" href="/admin/campaigns/new"><Plus size={17}/> New campaign</Link></div></div>
       <div className="admin-stats">
         <article><Package/><span>Total campaigns</span><strong>{campaigns.length}</strong></article>
         <article><CheckCircle2/><span>Published</span><strong>{count("published")}</strong></article>
