@@ -81,7 +81,7 @@ Configure MongoDB and `AUTH_SECRET` before testing registration or login.
 - Transaction references are unique per payment method. This is a manual proof-of-payment workflow, not an automatic gateway integration. Never ask customers for PINs, OTPs or passwords.
 - Final landed-cost settlement, refunds and automated provider APIs remain future work.
 
-## Initial roadmap
+## Supplier and import operations\n\n- Admin supplier directory at `/admin/suppliers` stores supplier contacts, country, website and internal notes. Suppliers can be archived/restored.\n- Create a draft supplier purchase order at `/admin/procurement` only for a campaign that has reached MOQ and received admin procurement approval. PO snapshots campaign quantity and records supplier unit cost/currency and terms.\n- Track PO stages: Draft → Placed → Confirmed → In production → Ready to ship → Shipped → Received. Cancellation is blocked after shipment. Status changes are internal records; no supplier email, purchase transmission or supplier payment is triggered.\n- Create import batches at `/admin/imports` from placed or later POs. Track origin/destination ports, freight forwarder, tracking reference, ETD/ETA, and estimated/actual freight, insurance, customs duty, VAT, port and broker costs in BDT.\n- Import stages: Planning → Booked → In transit → Customs → Warehouse → Completed, with an On hold state. Cost entries are internal records, not official tax/customs calculations.\n- The platform does not act as a licensed importer by virtue of these screens. Use a qualified importer/freight-forwarder partner for permits, declarations, tax and clearance.\n\n## Initial roadmap
 
 1. Marketplace foundation and responsive homepage
 2. Customer authentication and individual/business profiles
