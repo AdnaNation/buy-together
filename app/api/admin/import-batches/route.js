@@ -78,7 +78,8 @@ export async function PATCH(request) {
     if (!existing) return NextResponse.json({ error: "Import batch not found." }, { status: 404 });
     if (existing.status === "completed") return NextResponse.json({ error: "Completed import batches are locked." }, { status: 409 });
     const currentIndex = statuses.indexOf(existing.status), nextIndex = statuses.indexOf(body.status);
-    const resumeFromHold = existing.status === "on_hold" && body.status === "planning";\n    if (!resumeFromHold && body.status !== "on_hold" && (nextIndex < currentIndex || nextIndex > currentIndex + 1)) return NextResponse.json({ error: "Move the import batch one stage at a time." }, { status: 409 });
+    const resumeFromHold = existing.status === "on_hold" && body.status === "planning";
+    if (!resumeFromHold && body.status !== "on_hold" && (nextIndex < currentIndex || nextIndex > currentIndex + 1)) return NextResponse.json({ error: "Move the import batch one stage at a time." }, { status: 409 });
     const estimatedCosts = {};
     const actualCosts = {};
     for (const field of costFields) {
