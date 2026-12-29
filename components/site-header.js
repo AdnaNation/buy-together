@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Boxes, Search, UserRound } from "lucide-react";
 import { getSession } from "@/lib/auth";
 import LogoutButton from "@/components/logout-button";
+import NotificationBell from "@/components/notification-bell";
 
 const links = [
   { href: "/campaigns", label: "Explore campaigns" },
@@ -26,6 +27,7 @@ export default async function SiteHeader() {
           <Link href="/campaigns" className="icon-action" aria-label="Search campaigns"><Search size={18} /></Link>
           {session ? (
             <>
+              <NotificationBell />
               <Link href="/dashboard" className="login-link"><UserRound size={16} /> My account</Link>
               <LogoutButton />
             </>

@@ -4,6 +4,7 @@ import { ObjectId } from "mongodb";
 import { getSession } from "@/lib/auth";
 import { getCollection } from "@/lib/mongodb";
 import { COLLECTIONS } from "@/lib/collections";
+import { createNotification } from "@/lib/notifications";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -57,6 +58,7 @@ export async function POST(request) {
     };
     const result = await getCollection(COLLECTIONS.orders).insertOne(order);
     reservedCampaign = null;
+    await createNotification({ userId, type: "order_joined", title: "Campaign joined", message: `Your reservation ${orderNumber} has been created and is awaiting admin review.`, metadata: { orderId: String(result.insertedId) } });
     return NextResponse.json({ order: { ...order, _id: String(result.insertedId), userId: String(userId), campaignId: String(campaign._id), createdAt: now.toISOString(), updatedAt: now.toISOString() } }, { status: 201 });
   } catch (error) {
     if (reservedCampaign && reservedQuantity) {

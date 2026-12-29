@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/admin";
 import { getCollection } from "@/lib/mongodb";
 import { COLLECTIONS } from "@/lib/collections";
 import { getDepositDue, getPaymentConfig } from "@/lib/payment-config";
+import { createNotification } from "@/lib/notifications";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -47,6 +48,7 @@ export async function PATCH(request) {
     const due = getDepositDue(order, Number(order.depositPercent || getPaymentConfig().depositPercent));
     const paymentStatus = approved >= due ? "paid" : pending ? "pending_review" : approved > 0 ? "partially_paid" : "rejected";
     await orders.updateOne({ _id: order._id }, { $set: { paymentStatus, amountPaid: approved, depositDue: due, updatedAt: now } });
+    await createNotification({ userId: order.userId, type: "payment_review", title: action === "approve" ? "Payment approved" : "Payment needs attention", message: action === "approve" ? `Your ৳${Number(payment.amount).toLocaleString("en-BD")} payment for ${order.orderNumber} has been approved.` : `Your payment for ${order.orderNumber} was rejected.${note ? " Note: " + note : ""}`, metadata: { orderId: String(order._id), paymentId: String(payment._id) } });
     return NextResponse.json({ success: true, status: action === "approve" ? "approved" : "rejected", orderPaymentStatus: paymentStatus });
   } catch (error) {
     console.error("Admin payment review failed:", error);
