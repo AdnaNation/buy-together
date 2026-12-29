@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import { requireAdmin } from "@/lib/admin";
 import { getCollection } from "@/lib/mongodb";
 import { COLLECTIONS } from "@/lib/collections";
+import { createNotification } from "@/lib/notifications";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -48,6 +49,7 @@ export async function PATCH(request) {
         { $inc: { quantityCommitted: -order.quantity, participantCount: -1 }, $set: { updatedAt: new Date() } }
       );
     }
+    await createNotification({ userId: order.userId, type: "order_status", title: action === "confirm" ? "Order confirmed" : "Order cancelled", message: `Your order ${order.orderNumber} was ${nextStatus} by the admin.`, metadata: { orderId: String(order._id) } });
     return NextResponse.json({ success: true, status: nextStatus });
   } catch (error) {
     console.error("Admin order update failed:", error);
