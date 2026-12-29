@@ -4,6 +4,7 @@ import { getSession } from "@/lib/auth";
 import { getCollection } from "@/lib/mongodb";
 import { COLLECTIONS } from "@/lib/collections";
 import { getDepositDue, getPaymentConfig } from "@/lib/payment-config";
+import { createNotification } from "@/lib/notifications";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -52,6 +53,7 @@ export async function POST(request) {
     };
     try {
       const result = await payments.insertOne(payment);
+      await createNotification({ userId: order.userId, type: "payment_submitted", title: "Payment submitted", message: `Your ৳${amount.toLocaleString("en-BD")} payment for ${order.orderNumber} is awaiting verification.`, metadata: { orderId: String(order._id), paymentId: String(result.insertedId) } });
       return NextResponse.json({ success: true, payment: { ...payment, _id: String(result.insertedId), orderId: String(order._id), userId: String(order.userId), createdAt: now.toISOString() } }, { status: 201 });
     } catch (error) {
       await orders.updateOne({ _id: order._id }, { $inc: { paymentReservedTotal: -amount }, $set: { updatedAt: new Date() } });
