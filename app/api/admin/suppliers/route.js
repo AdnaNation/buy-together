@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import { requireAdmin } from "@/lib/admin";
 import { getCollection } from "@/lib/mongodb";
 import { COLLECTIONS } from "@/lib/collections";
+import { createAdminAuditLog } from "@/lib/audit-log";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -44,6 +45,7 @@ export async function POST(request) {
     const now = new Date();
     const doc = { name, country, contactName, email, phone, website, notes, status: "active", createdBy: user._id, updatedBy: user._id, createdAt: now, updatedAt: now };
     const result = await suppliers.insertOne(doc);
+    await createAdminAuditLog({ admin: user, action: "supplier_created", entityType: "supplier", entityId: result.insertedId, summary: `Created supplier ${name}` });
     return NextResponse.json({ supplier: clean({ ...doc, _id: result.insertedId }) }, { status: 201 });
   } catch (error) {
     console.error("Supplier create failed:", error);
@@ -63,6 +65,7 @@ export async function PATCH(request) {
     if (body.action === "archive" || body.action === "restore") {
       const status = body.action === "archive" ? "archived" : "active";
       await suppliers.updateOne({ _id: existing._id }, { $set: { status, updatedBy: user._id, updatedAt: new Date() } });
+      await createAdminAuditLog({ admin: user, action: `supplier_${body.action}`, entityType: "supplier", entityId: existing._id, summary: `${body.action === "archive" ? "Archived" : "Restored"} supplier ${existing.name}` });
       return NextResponse.json({ success: true, status });
     }
     const name = String(body.name || "").trim(), country = String(body.country || "").trim();
@@ -72,6 +75,7 @@ export async function PATCH(request) {
     if (website && !/^https:\/\//i.test(website)) return NextResponse.json({ error: "Website must start with https://." }, { status: 400 });
     const update = { name, country, contactName: String(body.contactName || "").trim(), email, phone: String(body.phone || "").trim(), website, notes: String(body.notes || "").trim(), updatedBy: user._id, updatedAt: new Date() };
     await suppliers.updateOne({ _id: existing._id }, { $set: update });
+    await createAdminAuditLog({ admin: user, action: "supplier_updated", entityType: "supplier", entityId: existing._id, summary: `Updated supplier ${name}` });
     return NextResponse.json({ success: true, supplier: clean({ ...existing, ...update }) });
   } catch (error) {
     console.error("Supplier update failed:", error);
