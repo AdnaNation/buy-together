@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/admin";
 import { getCollection } from "@/lib/mongodb";
 import { COLLECTIONS } from "@/lib/collections";
 import { createNotification } from "@/lib/notifications";
+import { createAdminAuditLog } from "@/lib/audit-log";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -50,6 +51,7 @@ export async function PATCH(request) {
       );
     }
     await createNotification({ userId: order.userId, type: "order_status", title: action === "confirm" ? "Order confirmed" : "Order cancelled", message: `Your order ${order.orderNumber} was ${nextStatus} by the admin.`, metadata: { orderId: String(order._id) } });
+    await createAdminAuditLog({ admin: user, action: `order_${action}`, entityType: "order", entityId: order._id, summary: `${action === "confirm" ? "Confirmed" : "Cancelled"} order ${order.orderNumber}` });
     return NextResponse.json({ success: true, status: nextStatus });
   } catch (error) {
     console.error("Admin order update failed:", error);
