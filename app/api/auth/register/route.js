@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import { getCollection } from "@/lib/mongodb";
 import { COLLECTIONS } from "@/lib/collections";
 import { createSession } from "@/lib/auth";
+import { enforceAuthRateLimit } from "@/lib/auth-rate-limit";
 
 export const runtime = "nodejs";
 
@@ -18,6 +19,8 @@ export async function POST(request) {
     const password = String(body.password || "");
     const accountType = body.accountType === "business" ? "business" : "individual";
     const businessName = String(body.businessName || "").trim();
+    const rate = await enforceAuthRateLimit(request, { action: "register", limit: 4, windowMs: 60 * 60 * 1000 });
+    if (!rate.allowed) return NextResponse.json({ error: "Too many registration attempts. Please try again later." }, { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } });
 
     if (name.length < 2 || name.length > 80) {
       return NextResponse.json({ error: "Please enter your full name (2–80 characters)." }, { status: 400 });
